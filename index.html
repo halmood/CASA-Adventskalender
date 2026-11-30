@@ -138,6 +138,11 @@
   .d-kopf .art{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
   .d-kopf h2{margin:.1rem 0 0;font-size:1.3rem;line-height:1.2}
   .d-kopf .mini-avatar{width:52px;height:52px;margin-left:auto;flex:0 0 auto;overflow:hidden}
+  .buehne{display:flex;justify-content:center;margin:.6rem 0 1.1rem}
+  .deko-avatar{position:relative;width:170px;height:170px;animation:wippen 4s ease-in-out infinite}
+  .deko-avatar .basis,.deko-avatar .basis img,.deko-avatar .basis svg{width:100%;height:100%;display:block}
+  .deko-avatar .deko{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .deko-avatar .basis img{filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
   .d-kopf .mini-avatar img,.d-kopf .mini-avatar svg{width:100%;height:100%;display:block;object-fit:contain}
   .d-kopf h2{overflow-wrap:anywhere}
   .d-inhalt{padding:1.2rem 1.4rem .4rem;font-size:1rem}
@@ -319,7 +324,7 @@ const TUERCHEN = [
   transfer:"Probier es heute mit einer echten, kleinen Aufgabe von deinem Schreibtisch aus. Wenn es hakt: Im Wissensraum KI findest du Hilfe.",
   zwinker:"„Immer nur eine Frage auf einmal“ ist der heimliche Star dieses Prompts. Ohne den Satz bekommst du gern einen Fragebogen mit zwölf Punkten." },
 
-{ tag:2, art:"tipp", min:2, titel:"Kontext ist das halbe Ergebnis",
+{ tag:2, art:"tipp", min:2, deko:["muetze"], titel:"Kontext ist das halbe Ergebnis",
   text:`<p>Eine KI kennt weder dich noch deine Abteilung noch die Kundin, um die es geht. Was sie nicht weiß, füllt sie mit <b>Annahmen</b>. Die klingen oft plausibel, treffen deine Situation aber selten genau.</p>
   <p>Vier Fragen machen fast jeden Auftrag besser: <b>Wer</b> liest das? <b>Wozu</b> brauche ich es? <b>Was</b> weiß ich schon? <b>Wie</b> soll das Ergebnis aussehen?</p>`,
   prompt:{schlecht:"Schreib eine E-Mail wegen dem Termin.",
@@ -357,7 +362,7 @@ const TUERCHEN = [
   transfer:"Für eigene KI-Vorhaben heißt das: klein starten, konkret ausprobieren, Erwartungen offen besprechen.",
   zwinker:"Sehr ehrgeiziger Projektplan, sehr knappe Ressourcen. Wer das aus eigenen Projekten kennt, darf jetzt wissend nicken." },
 
-{ tag:6, art:"casa", min:2, titel:"Nikolaus-Kniff: CASA bringt nur, was im Stiefel ist",
+{ tag:6, art:"casa", min:2, deko:["muetze"], titel:"Nikolaus-Kniff: CASA bringt nur, was im Stiefel ist",
   text:`<p>Der Nikolaus füllt nur Stiefel, die vor der Tür stehen. CASA ist ähnlich: In ihrer aktuellen Einrichtung hat sie <b>keinen Internetzugang</b>. Sie kennt ihr Trainingswissen und das, was du ihr gibst. Nach gestrigen Nachrichten oder einem neuen Rundschreiben zu fragen, führt also ins Leere oder zu veralteten Antworten.</p>
   <p><b>So geht’s trotzdem:</b> Lass CASA aufschreiben, welche Informationen ihr fehlen und wonach du suchen solltest. Du recherchierst, fügst die Fundstücke ein, und CASA macht daraus dein Ergebnis.</p>`,
   quiz:{typ:"Was tust du?", frage:"Du brauchst eine Einschätzung zu einer Regeländerung von letzter Woche. Was ist mit CASA der beste Weg?",
@@ -510,7 +515,7 @@ const TUERCHEN = [
   challenge:"Welcher Kniff aus diesem Kalender hat dir am meisten gebracht? Teile deinen Lieblings-Prompt im Wissensraum KI, gern mit einem Satz, wofür du ihn nutzt.",
   zwinker:"Der beste Prompt des Jahres stammt vielleicht von jemandem aus dem Nachbarbüro. Fragen kostet nichts, nicht einmal Tokens." },
 
-{ tag:24, art:"fest", min:2, titel:"Frohe Weihnachten!",
+{ tag:24, art:"fest", min:2, deko:["muetze","pulli"], titel:"Frohe Weihnachten!",
   text:`<p>24 Türchen, ein paar Motten, ein Schachtürke und eine Gummiente: Danke, dass du dabei warst!</p>
   <p>Zum Abschluss hat CASA ein Gedicht beigesteuert. Wir haben es nur ganz wenig redigiert:</p>
   <div class="prompt"><span class="label">CASA dichtet</span>
@@ -543,6 +548,37 @@ const AVATAR_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg
   <path d="M30 22 Q50 2 70 22 L64 26 Q50 14 36 26 Z" fill="#fff"/>
   <circle cx="50" cy="8" r="5" fill="#fff"/>
 </svg>`;
+const DEKO = {
+  muetze:`<svg class="deko" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(338,52) rotate(-21)">
+      <path d="M-82,8 C-70,-70 -20,-150 60,-150 C105,-150 140,-120 150,-80 L128,-78 C115,-105 92,-112 78,-95 C62,-70 72,-30 82,8 Z" fill="#B3001B"/>
+      <path d="M-50,-40 C-20,-100 20,-130 55,-138" stroke="#E0233A" stroke-width="14" fill="none" stroke-linecap="round" opacity=".7"/>
+      <rect x="-98" y="-12" width="196" height="40" rx="20" fill="#fff" stroke="#E9E2DD" stroke-width="3"/>
+      <circle cx="148" cy="-74" r="26" fill="#fff" stroke="#E9E2DD" stroke-width="3"/>
+    </g></svg>`,
+  pulli:`<svg class="deko" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="pulli-form"><path d="M30,388 H482 V470 Q482,506 446,506 H86 L30,452 Z"/></clipPath>
+      <pattern id="zacken" width="36" height="22" patternUnits="userSpaceOnUse"><path d="M0,18 L9,4 L18,18 L27,4 L36,18" stroke="#fff" stroke-width="5" fill="none"/></pattern>
+      <pattern id="punkte" width="40" height="20" patternUnits="userSpaceOnUse"><rect x="14" y="6" width="9" height="9" fill="#F2B33D" transform="rotate(45 18.5 10.5)"/></pattern>
+    </defs>
+    <g clip-path="url(#pulli-form)">
+      <rect x="0" y="380" width="512" height="140" fill="#1F6B3A"/>
+      <rect x="0" y="380" width="512" height="18" fill="#B3001B"/>
+      <g stroke="#8E0016" stroke-width="3">${Array.from({length:30},(_,i)=>`<line x1="${i*18+4}" y1="381" x2="${i*18+4}" y2="397"/>`).join("")}</g>
+      <rect x="0" y="404" width="512" height="22" fill="url(#zacken)"/>
+      <rect x="0" y="430" width="512" height="20" fill="url(#punkte)"/>
+      <g fill="#fff" font-size="38" text-anchor="middle" font-family="sans-serif">
+        <text x="110" y="492">❄</text><text x="256" y="494">🦌</text><text x="400" y="492">❄</text>
+      </g>
+      <rect x="0" y="452" width="512" height="6" fill="#B3001B"/>
+    </g>
+    <circle cx="256" cy="398" r="9" fill="#F2B33D" stroke="#fff" stroke-width="3"/>
+  </svg>`
+};
+function dekoAvatarHTML(dekos){
+  return `<div class="deko-avatar" aria-hidden="true"><div class="basis"></div>${dekos.map(d=>DEKO[d]||"").join("")}</div>`;
+}
 function avatarEinsetzen(el){
   const img = new Image();
   img.alt = "";
@@ -655,9 +691,9 @@ function dialogZeigen(t){
   document.getElementById("d-art").textContent = art.emoji + " " + art.name + (t.min ? " · ca. " + t.min + " Min." : "");
   document.getElementById("d-titel").textContent = t.titel;
   const av = document.getElementById("d-avatar");
-  if (t.art==="casa" || t.art==="fest"){ av.style.display=""; avatarEinsetzen(av); } else { av.style.display="none"; }
+  if (!t.deko && (t.art==="casa" || t.art==="fest")){ av.style.display=""; avatarEinsetzen(av); } else { av.style.display="none"; }
 
-  let html = t.text;
+  let html = (t.deko ? `<div class="buehne">${dekoAvatarHTML(t.deko)}</div>` : "") + t.text;
   if (t.quiz){
     const q = t.quiz;
     // Antworten mischen, aber stabil pro Tag
@@ -678,6 +714,7 @@ function dialogZeigen(t){
   if (t.zwinker) html += `<p class="zwinker">😉 ${t.zwinker}</p>`;
   const inhalt = document.getElementById("d-inhalt");
   inhalt.innerHTML = html;
+  inhalt.querySelectorAll(".deko-avatar .basis").forEach(avatarEinsetzen);
 
   kopierenAktivieren(inhalt);
   if (t.quiz){
