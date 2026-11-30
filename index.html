@@ -38,8 +38,10 @@
     color:#fff;padding:2.2rem 1.25rem 3.6rem;
   }
   .kopf{max-width:1100px;margin:0 auto;display:flex;gap:1.5rem;align-items:center;position:relative;z-index:2}
-  .avatar{width:96px;height:96px;flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));animation:wippen 4s ease-in-out infinite}
+  .avatar{width:112px;height:112px;flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));animation:wippen 4s ease-in-out infinite}
   .avatar img,.avatar svg{width:100%;height:100%;display:block}
+  header .avatar img{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 6px rgba(255,255,255,.8))}
+  .d-kopf .mini-avatar img{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
   @keyframes wippen{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-4px)}}
   .dachzeile{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 .3rem}
   h1{font-size:clamp(1.7rem,4.5vw,2.9rem);line-height:1.08;margin:0 0 .5rem;font-weight:800;letter-spacing:-.01em}
@@ -254,7 +256,7 @@
    ========================================================= */
 const JAHR = 2026;                 // Kalenderjahr
 const ZEITZONE = "Europe/Berlin";  // Türchen öffnen um 0:00 Uhr deutscher Zeit
-const AVATAR_DATEI = "casa-avatar.png"; // offizielles CASA-Bild hier ablegen
+const AVATAR_DATEI = "casa-avatar.png?v=2"; // offizielles CASA-Bild hier ablegen
 // Vorschau aller Türchen: Seite mit ?vorschau aufrufen
 const VORSCHAU = new URLSearchParams(location.search).has("vorschau") || window.CASA_VORSCHAU === true;
 
