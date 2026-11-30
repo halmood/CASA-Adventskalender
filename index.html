@@ -44,7 +44,9 @@
   .d-kopf .mini-avatar img{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
   @keyframes wippen{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-4px)}}
   .dachzeile{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 .3rem}
-  h1{font-size:clamp(1.7rem,4.5vw,2.9rem);line-height:1.08;margin:0 0 .5rem;font-weight:800;letter-spacing:-.01em}
+  h1{font-size:clamp(1.7rem,4.5vw,2.9rem);line-height:1.08;margin:0 0 .35rem;font-weight:800;letter-spacing:-.01em}
+  .claim{margin:0 0 .5rem;font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:700}
+  .zeit{display:inline-block;margin:.7rem 0 0;font-size:.85rem;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:.2rem .7rem;border-radius:99px}
   .unterzeile{margin:0;max-width:46ch;opacity:.95;font-size:1.02rem}
   .schnee{position:absolute;inset:0;pointer-events:none;z-index:1}
   .flocke{position:absolute;top:-10px;color:#fff;opacity:.7;animation:fallen linear infinite}
@@ -64,7 +66,10 @@
   .fortschritt-text b{color:var(--tinte)}
   .balken{height:10px;background:#F3E6E0;border-radius:99px;overflow:hidden}
   .balken span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rot),var(--gold));border-radius:99px;transition:width .6s ease}
-  .legende{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.82rem;color:var(--grau)}
+  .aktionen{display:flex;flex-wrap:wrap;gap:.5rem}
+  .btn.hell{background:#fff;color:var(--rot-dunkel);border:1.5px solid var(--rot)}
+  .datenhinweis{font-size:.82rem;color:var(--grau);text-align:center;margin:0 auto .5rem;max-width:60ch}
+  .legende{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.82rem;color:var(--grau)}
   .legende i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
   .hinweis{font-size:.9rem;color:var(--grau);margin:0 0 1rem;text-align:center}
 
@@ -150,6 +155,17 @@
     position:absolute;top:.45rem;right:.5rem;border:1px solid var(--linie);background:#fff;
     border-radius:6px;font-size:.75rem;padding:.15rem .5rem;cursor:pointer;color:var(--rot-dunkel)
   }
+  .box{border-radius:12px;padding:.8rem 1rem;margin:.4rem 0 1rem;font-size:.95rem}
+  .box .label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.25rem}
+  .box.transfer{background:#EEF5F8;border:1px solid #CFE2EA}
+  .box.transfer .label{color:var(--tipp)}
+  .box.challenge{background:#F3EEF9;border:1px solid #DCCFEE}
+  .box.challenge .label{color:var(--wissen)}
+  .box a{color:var(--rot-dunkel);font-weight:700}
+  .klein{font-size:.8rem;color:var(--grau);margin:-.5rem 0 .9rem}
+  .quiz .typ{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A0670A;margin:0 0 .2rem}
+  .sammlung-eintrag{margin:0 0 .9rem}
+  .sammlung-eintrag h3{font-size:.85rem;margin:0 0 .3rem;color:var(--rot-dunkel)}
   .zwinker{font-size:.92rem;color:var(--grau);font-style:italic;border-top:1px dashed var(--linie);padding-top:.7rem}
   /* Quiz */
   .quiz{background:#FFF6E6;border:1px solid #F4DDAF;border-radius:12px;padding:.9rem 1rem;margin:.4rem 0 1rem}
@@ -206,7 +222,9 @@
     <div>
       <p class="dachzeile">Team KI-Strategie und Innovation präsentiert</p>
       <h1>Der CASA-Adventskalender</h1>
-      <p class="unterzeile">24 Türchen KI-Wissen mit Augenzwinkern: Praxistipps, CASA-Kniffe, verblüffende Geschichte und eine Prise Humor. Jeden Tag geht ein Türchen auf.</p>
+      <p class="claim">24 kleine Impulse. Jeden Tag ein bisschen KI-kompetenter.</p>
+      <p class="unterzeile">Praktische Tipps für deinen Arbeitsalltag, überraschende Geschichten aus der Welt der KI und neue Möglichkeiten, CASA für dich zu nutzen. Mit einer Prise Humor und ohne Schulungsstress.</p>
+      <p class="zeit">⏱ Nur 2–3 Minuten am Tag</p>
     </div>
   </div>
   <svg class="welle" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 C240,45 480,0 720,18 C960,36 1200,4 1440,22 L1440,40 L0,40 Z" fill="#FFF8F2"/></svg>
@@ -218,6 +236,10 @@
       <div class="fortschritt-text" id="fortschritt-text">Du hast <b>0 von 24</b> Türchen geöffnet.</div>
       <div class="balken"><span id="balken"></span></div>
     </div>
+    <div class="aktionen">
+      <button class="btn" id="btn-heute" type="button">Heutiges Türchen öffnen</button>
+      <button class="btn hell" id="btn-sammlung" type="button">Meine Prompt-Sammlung</button>
+    </div>
     <div class="legende" aria-label="Legende">
       <span><i style="background:var(--tipp)"></i>KI-Tipp</span>
       <span><i style="background:var(--casa)"></i>CASA-Kniff</span>
@@ -226,6 +248,7 @@
     </div>
   </section>
 
+  <p class="datenhinweis">🔒 Bitte beachte beim Ausprobieren der Prompts unsere internen Vorgaben zur KI-Nutzung und Datenverarbeitung.</p>
   <p class="hinweis" id="hinweis"></p>
 
   <section class="kalender" id="kalender" aria-label="Adventskalender-Türchen"></section>
@@ -252,6 +275,15 @@
   </div>
 </dialog>
 
+<dialog id="sammlung" aria-labelledby="s-titel">
+  <div class="d-kopf art-casa">
+    <div class="tag">📋</div>
+    <div><div class="art">Deine Arbeitshilfe</div><h2 id="s-titel">Meine Prompt-Sammlung</h2></div>
+  </div>
+  <div class="d-inhalt" id="s-inhalt"></div>
+  <div class="d-fuss"><span></span><button class="btn" id="s-schliessen" type="button">Schließen</button></div>
+</dialog>
+
 <script>
 /* =========================================================
    EINSTELLUNGEN
@@ -259,6 +291,9 @@
 const JAHR = 2026;                 // Kalenderjahr
 const ZEITZONE = "Europe/Berlin";  // Türchen öffnen um 0:00 Uhr deutscher Zeit
 const AVATAR_DATEI = "casa-avatar.png?v=2"; // offizielles CASA-Bild hier ablegen
+// Optionale Links (leer lassen = kein Link-Button). Achtung: Repo ist öffentlich.
+const CASA_URL = "";        // z. B. Adresse von CASA im Intranet
+const WISSENSRAUM_URL = ""; // z. B. Link zum Wissensraum KI in Haiilo
 // Vorschau aller Türchen: Seite mit ?vorschau aufrufen
 const VORSCHAU = new URLSearchParams(location.search).has("vorschau") || window.CASA_VORSCHAU === true;
 
@@ -276,179 +311,206 @@ const ARTEN = {
    quiz:   {frage, optionen:[...], richtig:Index, erklaerung}
    ========================================================= */
 const TUERCHEN = [
-{ tag:1, art:"wissen", titel:"Die erste Programmiererin trug Reifrock",
-  text:`<p>1843 veröffentlichte <b>Ada Lovelace</b> ausführliche Notizen zur „Analytical Engine“ von Charles Babbage. Darin steht ein Ablauf zur Berechnung von Bernoulli-Zahlen, der heute als erstes Computerprogramm gilt. Gebaut wurde die Maschine übrigens nie.</p>
-  <p>Lovelace schrieb auch, die Maschine könne nichts wirklich Neues erschaffen, sie tue nur, was man ihr aufträgt. Alan Turing nannte das gut hundert Jahre später „Lady Lovelace’s Objection“ und diskutierte es ausführlich. Die Debatte läuft bis heute.</p>`,
-  quiz:{frage:"Was berechnete das erste Programm der Geschichte?",
-    optionen:["Bernoulli-Zahlen","Zinseszinsen für einen Bausparvertrag","Die Flugbahn von Weihnachtsmann-Schlitten"],
-    richtig:0, erklaerung:"Bernoulli-Zahlen, eine Zahlenfolge aus der Mathematik. Zinseszinsen hätten wir als LBS natürlich auch spannend gefunden."},
-  zwinker:"Die erste Programmiererin hatte keinen Computer. Wer heute über langsame Rechner klagt, möge kurz innehalten." },
+/* ---------- Woche 1: Neugier wecken ---------- */
+{ tag:1, art:"casa", min:3, titel:"Der Kniff, der sofort wirkt",
+  text:`<p>Willkommen zum ersten Türchen! Wir starten mit dem Kniff, der aus unserer Sicht am schnellsten bessere Ergebnisse bringt: Lass CASA <b>dir zuerst die Fragen stellen</b>, bevor sie loslegt.</p>
+  <p>Du musst dann nicht vorab an alles denken. CASA klärt mit dir, was sie wissen muss, und das Ergebnis passt beim ersten Mal deutlich besser.</p>`,
+  prompt:{label:"Mini-Experiment in CASA", gut:"Ich möchte [deine Aufgabe, z. B. eine Einladung zum Teamfrühstück schreiben]. Bevor du etwas erstellst: Stell mir nacheinander die Fragen, die du für ein wirklich passendes Ergebnis brauchst. Immer nur eine Frage auf einmal."},
+  transfer:"Probier es heute mit einer echten, kleinen Aufgabe von deinem Schreibtisch aus. Wenn es hakt: Deine KI-Enabler helfen gern.",
+  zwinker:"„Immer nur eine Frage auf einmal“ ist der heimliche Star dieses Prompts. Ohne den Satz bekommst du gern einen Fragebogen mit zwölf Punkten." },
 
-{ tag:2, art:"casa", titel:"Vier Köpfe, eine Adresse",
-  text:`<p>In CASA stehen dir mehrere Sprachmodell-Familien zur Auswahl: <b>Claude, ChatGPT, Gemini und Mistral</b>. Sie haben unterschiedliche Stärken, und manchmal liefert das eine Modell genau den Gedanken, auf den das andere nicht kommt.</p>
-  <p><b>Der Kniff:</b> Stell eine wichtige Frage einfach zwei Modellen und vergleiche die Antworten. Wo beide übereinstimmen, stehst du auf festerem Boden. Wo sie sich widersprechen, lohnt sich ein genauer Blick.</p>`,
-  prompt:{gut:"Hier sind zwei Antworten auf dieselbe Frage. Wo stimmen sie überein, wo widersprechen sie sich, und was sollte ich selbst noch prüfen?"},
-  zwinker:"Eine zweite Meinung holt man beim Arzt ein. Bei CASA kostet sie dich nur einen Klick." },
-
-{ tag:3, art:"tipp", titel:"Kontext ist das halbe Ergebnis",
-  text:`<p>Eine KI kennt weder dich noch deine Abteilung noch die Kundin, um die es geht. Alles, was sie nicht weiß, ersetzt sie durch Durchschnitt. Und Durchschnitt klingt eben auch so.</p>
-  <p>Vier Dinge machen fast jeden Auftrag besser: <b>Wer</b> liest das? <b>Wozu</b> brauche ich es? <b>Was</b> weiß ich schon? <b>Wie</b> soll das Ergebnis aussehen?</p>`,
+{ tag:2, art:"tipp", min:2, titel:"Kontext ist das halbe Ergebnis",
+  text:`<p>Eine KI kennt weder dich noch deine Abteilung noch die Kundin, um die es geht. Was sie nicht weiß, füllt sie mit <b>Annahmen</b>. Die klingen oft plausibel, treffen deine Situation aber selten genau.</p>
+  <p>Vier Fragen machen fast jeden Auftrag besser: <b>Wer</b> liest das? <b>Wozu</b> brauche ich es? <b>Was</b> weiß ich schon? <b>Wie</b> soll das Ergebnis aussehen?</p>`,
   prompt:{schlecht:"Schreib eine E-Mail wegen dem Termin.",
           gut:"Schreib eine kurze, freundliche E-Mail an einen Bestandskunden, dessen Beratungstermin am Donnerstag ausfallen muss. Biete zwei Ersatztermine an (Di 10 Uhr, Mi 15 Uhr). Ton: persönlich, nicht förmlich. Maximal 80 Wörter."},
+  quiz:{typ:"Was bringt am meisten?", frage:"Welche Ergänzung verbessert den Auftrag „Schreib eine E-Mail wegen des Termins“ am stärksten?",
+    optionen:["Empfänger, Anlass, gewünschter Ton und Länge","Der Zusatz „Sei bitte besonders gründlich“","Der Hinweis „Du bist ein erfahrener Kommunikationsprofi“"],
+    richtig:0, erklaerung:"Konkrete Angaben schlagen allgemeine Appelle. Eine Rolle vorzugeben kann helfen, ersetzt aber nie die Information, um wen und was es geht."},
   zwinker:"Faustregel: Wenn eine neue Kollegin mit deinem Prompt nicht weiterwüsste, weiß die KI es auch nicht." },
 
-{ tag:4, art:"humor", titel:"Das Erdbeer-Rätsel",
-  text:`<p>Eine Frage, an der Sprachmodelle lange erstaunlich oft scheiterten: <i>„Wie viele r stecken im englischen Wort strawberry?“</i> Die richtige Antwort ist drei. Viele Modelle sagten zwei, und das mit großer Überzeugung.</p>
-  <p>Der Grund ist technisch: Sprachmodelle lesen keine einzelnen Buchstaben, sondern <b>Tokens</b>, also Wortstücke wie „straw“ und „berry“. Buchstaben zählen ist für sie ungefähr so, als müsstest du die Rosinen in einem Stollen zählen, ohne ihn anzuschneiden.</p>`,
-  quiz:{frage:"Warum tun sich Sprachmodelle mit Buchstabenzählen schwer?",
-    optionen:["Sie sehen Wortstücke (Tokens) statt einzelner Buchstaben","Sie haben eine Obstallergie","Buchstaben zählen steht nicht in ihrer Stellenbeschreibung"],
-    richtig:0, erklaerung:"Genau: Tokens. Deshalb gilt: Zählen, Rechnen und exakte Zeichenarbeit lieber nachprüfen oder die KI ausdrücklich Schritt für Schritt vorgehen lassen."},
+{ tag:3, art:"humor", min:3, titel:"Das Erdbeer-Rätsel",
+  text:`<p>Eine Frage, an der Sprachmodelle lange erstaunlich oft scheiterten: <i>„Wie viele r stecken im englischen Wort strawberry?“</i> Richtig wäre drei. Viele Modelle antworteten mit großer Überzeugung: zwei.</p>
+  <p>Der Grund ist technisch. Sprachmodelle verarbeiten Text in <b>Tokens</b>. Das sind meist Wortstücke wie „straw“ und „berry“, manchmal auch einzelne Zeichen. Buchstaben zählen ist für sie ungefähr so, als müsstest du die Rosinen in einem Stollen zählen, ohne ihn anzuschneiden.</p>`,
+  quiz:{typ:"Was steckt dahinter?", frage:"Warum tun sich Sprachmodelle mit Buchstabenzählen schwer?",
+    optionen:["Sie verarbeiten Tokens, die oft mehrere Buchstaben bündeln","Sie speichern aus Datenschutzgründen keine einzelnen Zeichen","Sie arbeiten intern nur mit ganzen Sätzen"],
+    richtig:0, erklaerung:"Tokens. Deshalb gilt: Zählen, Rechnen und exakte Zeichenarbeit immer nachprüfen oder die KI ausdrücklich Schritt für Schritt vorgehen lassen."},
+  prompt:{label:"Mini-Experiment in CASA", gut:"Wie viele e stecken im Wort Erdbeermarmelade? Geh Buchstabe für Buchstabe vor."},
+  challenge:"Stell die Frage zwei verschiedenen Modellen in CASA, einmal mit und einmal ohne „Buchstabe für Buchstabe“. Wer zählt richtig? (Die Lösung: 5.) Teile dein Ergebnis im Wissensraum KI.",
   zwinker:"Neuere Modelle haben dazugelernt. Testen darfst du es trotzdem, für die Wissenschaft." },
 
-{ tag:5, art:"wissen", titel:"Ein Sommer, zehn Leute, das Problem gelöst?",
-  text:`<p>1955 beantragten John McCarthy, Marvin Minsky, Nathaniel Rochester und Claude Shannon Geld für ein Forschungstreffen am Dartmouth College. Im Antrag tauchte erstmals der Begriff <b>„Artificial Intelligence“</b> auf. Das Treffen fand im Sommer 1956 statt und gilt als Geburtsstunde der KI-Forschung.</p>
-  <p>Geplant war eine Studie über zwei Monate mit zehn Personen. Die Antragsteller waren zuversichtlich, in dieser Zeit erhebliche Fortschritte zu erzielen, etwa dabei, Maschinen Sprache benutzen zu lassen.</p>`,
-  quiz:{frage:"Wie lange sollte die Dartmouth-Studie laut Antrag dauern?",
-    optionen:["Zwei Monate","Zwei Jahre","Bis zur Rente"],
-    richtig:0, erklaerung:"Zwei Monate. Bis Maschinen halbwegs flüssig mit uns sprechen, vergingen dann gut 65 Jahre."},
+{ tag:4, art:"casa", min:2, titel:"Dein geschützter Raum, mit Spielregeln",
+  text:`<p>Öffentliche KI-Dienste im Web sind praktisch, aber für Arbeitsinhalte tabu. <b>CASA</b> ist unsere eigene, abgesicherte Umgebung, die Daten bleiben in der EU. Für die Arbeit mit KI ist CASA deshalb die richtige Adresse.</p>
+  <p>Wichtig: Auch in CASA ist nicht automatisch jeder Inhalt erlaubt. Welche Daten du dort verarbeiten darfst, regeln unsere <b>internen Vorgaben zur KI-Nutzung</b>. Im Zweifel kurz nachschauen oder deine KI-Enabler fragen.</p>`,
+  quiz:{typ:"Was tust du?", frage:"Du möchtest einen internen Entwurf von einer KI überarbeiten lassen. Was ist der richtige Weg?",
+    optionen:["CASA nutzen, nachdem du geprüft hast, dass die Inhalte laut internen Vorgaben dafür zulässig sind","CASA nutzen, denn dort ist grundsätzlich alles erlaubt","Ein öffentliches KI-Tool nutzen, solange du vorher die Namen entfernst"],
+    richtig:0, erklaerung:"CASA ist der richtige Ort, die internen Vorgaben sind der Rahmen. Namen zu entfernen reicht für öffentliche Tools nicht: Auch ohne Namen können Inhalte vertraulich sein."},
+  zwinker:"Der Weihnachtsmann hält sich zwar an Verschwiegenheit, sitzt aber außerhalb der EU." },
+
+{ tag:5, art:"wissen", min:2, titel:"Ein Sommer, zehn Leute, das Problem gelöst?",
+  text:`<p>1955 beantragten John McCarthy, Marvin Minsky, Nathaniel Rochester und Claude Shannon Geld für ein Forschungstreffen am Dartmouth College. Im Antrag tauchte erstmals der Begriff <b>„Artificial Intelligence“</b> auf. Das Treffen im Sommer 1956 gilt als Geburtsstunde der KI-Forschung.</p>
+  <p>Die Antragsteller waren sehr zuversichtlich, in kurzer Zeit erhebliche Fortschritte zu erzielen, etwa dabei, Maschinen Sprache benutzen zu lassen.</p>`,
+  quiz:{typ:"Schätzfrage", frage:"Wie lange sollte die Dartmouth-Studie laut Antrag dauern?",
+    optionen:["Zwei Monate","Zwei Jahre","Zehn Jahre"],
+    richtig:0, erklaerung:"Zwei Monate, mit zehn Personen. Bis Maschinen halbwegs flüssig mit uns sprechen, vergingen dann gut 65 Jahre."},
+  transfer:"Für eigene KI-Vorhaben heißt das: klein starten, konkret ausprobieren, Erwartungen offen besprechen.",
   zwinker:"Sehr ehrgeiziger Projektplan, sehr knappe Ressourcen. Wer das aus eigenen Projekten kennt, darf jetzt wissend nicken." },
 
-{ tag:6, art:"casa", titel:"Nikolaus-Kniff: CASA bringt nur, was im Stiefel ist",
-  text:`<p>Der Nikolaus füllt nur Stiefel, die vor der Tür stehen. CASA ist ähnlich: Sie hat <b>keinen Internetzugang</b> und kennt nur ihr Trainingswissen plus das, was du ihr gibst. Nach aktuellen Zinsen, gestrigen Nachrichten oder dem neuesten Rundschreiben zu fragen, führt also ins Leere oder zu veralteten Antworten.</p>
-  <p><b>So geht’s trotzdem:</b> Lass CASA aufschreiben, welche Informationen ihr fehlen und wonach du suchen solltest. Du recherchierst, kopierst die Fundstücke hinein, und CASA macht daraus dein Ergebnis.</p>`,
+{ tag:6, art:"casa", min:2, titel:"Nikolaus-Kniff: CASA bringt nur, was im Stiefel ist",
+  text:`<p>Der Nikolaus füllt nur Stiefel, die vor der Tür stehen. CASA ist ähnlich: In ihrer aktuellen Einrichtung hat sie <b>keinen Internetzugang</b>. Sie kennt ihr Trainingswissen und das, was du ihr gibst. Nach gestrigen Nachrichten oder einem neuen Rundschreiben zu fragen, führt also ins Leere oder zu veralteten Antworten.</p>
+  <p><b>So geht’s trotzdem:</b> Lass CASA aufschreiben, welche Informationen ihr fehlen und wonach du suchen solltest. Du recherchierst, fügst die Fundstücke ein, und CASA macht daraus dein Ergebnis.</p>`,
+  quiz:{typ:"Was tust du?", frage:"Du brauchst eine Einschätzung zu einer Regeländerung von letzter Woche. Was ist mit CASA der beste Weg?",
+    optionen:["Den Text der Änderung selbst heraussuchen, in CASA einfügen und dann auswerten lassen","CASA direkt fragen, die Änderung ist sicher schon bekannt","CASA bitten, kurz online nachzusehen"],
+    richtig:0, erklaerung:"Ohne Internetzugang kennt CASA die Änderung nicht. Fragst du trotzdem, bekommst du womöglich eine plausibel klingende, aber veraltete Antwort."},
   prompt:{gut:"Bevor du antwortest: Welche aktuellen Informationen fehlen dir für eine verlässliche Antwort? Nenne sie als Liste und schlage mir passende Suchbegriffe vor. Ich liefere die Infos nach."},
   zwinker:"Leere Stiefel bleiben leer. Das gilt für Nikoläuse und Sprachmodelle gleichermaßen." },
 
-{ tag:7, art:"tipp", titel:"Selbstbewusst danebenliegen",
-  text:`<p>Sprachmodelle erzeugen Texte, die <i>plausibel</i> klingen. Meistens stimmt das Plausible auch. Manchmal erfindet eine KI aber Paragrafen, Studien oder Zitate, und zwar im selben souveränen Ton wie alles andere. Das nennt man <b>Halluzination</b>.</p>
-  <ul>
-    <li>Zahlen, Namen, Fundstellen immer selbst prüfen.</li>
-    <li>Ausdrücklich erlauben, dass die KI „weiß ich nicht“ sagen darf.</li>
-    <li>Nach Unsicherheiten fragen statt nur nach Antworten.</li>
-  </ul>`,
+/* ---------- Woche 2: Sicherheit gewinnen ---------- */
+{ tag:7, art:"tipp", min:3, titel:"Selbstbewusst danebenliegen",
+  text:`<p>Sprachmodelle erzeugen Texte, die <i>plausibel</i> klingen. Ob sie stimmen, lässt sich am Klang leider nicht erkennen. Manchmal erfindet eine KI Paragrafen, Studien oder Zitate, und zwar im selben souveränen Ton wie alles andere. Das nennt man <b>Halluzination</b>.</p>`,
+  quiz:{typ:"Was tust du?", frage:"CASA nennt dir zu einer fachlichen Frage einen passend klingenden Paragrafen samt Fundstelle. Wie gehst du damit um?",
+    optionen:["Ich frage CASA, ob sie sich wirklich sicher ist","Ich prüfe die Angabe in der Originalquelle","Ich stelle dieselbe Frage einem zweiten Modell"],
+    richtig:1, erklaerung:"Nachfragen und ein Zweitmodell können Zweifel aufdecken, beweisen aber nichts: Modelle können sich irren, auch gemeinsam und auch nach Rückfrage. Belastbar ist nur die Originalquelle."},
   prompt:{gut:"Markiere in deiner Antwort alle Stellen, bei denen du dir unsicher bist oder die ich anhand einer Quelle prüfen sollte. Wenn du etwas nicht weißt, sag es."},
   zwinker:"Eine KI klingt immer, als hätte sie gründlich recherchiert. Das hat sie mit manchem Meeting-Teilnehmer gemeinsam." },
 
-{ tag:8, art:"wissen", titel:"ELIZA und die Bitte um Privatsphäre",
+{ tag:8, art:"wissen", min:2, titel:"ELIZA und die Bitte der Sekretärin",
   text:`<p>1966 stellte <b>Joseph Weizenbaum</b> am MIT das Programm ELIZA vor. Es spielte eine Psychotherapeutin, indem es Sätze nach einfachen Mustern umformulierte: Aus „Ich bin traurig“ wurde „Warum sind Sie traurig?“. Echtes Verständnis steckte nicht dahinter.</p>
-  <p>Trotzdem nahmen Menschen ELIZA ernst. Weizenbaum berichtete, seine Sekretärin habe ihn gebeten, den Raum zu verlassen, damit sie sich in Ruhe mit dem Programm unterhalten könne. Den Effekt, Maschinen menschliches Verständnis zuzuschreiben, nennt man seither <b>ELIZA-Effekt</b>.</p>`,
-  quiz:{frage:"Wo wurde Joseph Weizenbaum geboren?",
-    optionen:["In Berlin","In Boston","Im Silicon Valley"],
-    richtig:0, erklaerung:"In Berlin, 1923. Seine Familie floh 1936 in die USA. Später wurde er einer der bekanntesten Kritiker eines blinden Vertrauens in Computer und kehrte im Alter nach Berlin zurück."},
-  zwinker:"Ein paar simple Umformulierungsregeln reichten 1966, damit Menschen sich verstanden fühlten. Merke: Freundlich klingen heißt noch lange nicht verstehen." },
+  <p>Trotzdem nahmen Menschen ELIZA erstaunlich ernst, sogar Weizenbaums eigene Sekretärin, die genau wusste, wie das Programm funktioniert.</p>`,
+  quiz:{typ:"Schätzfrage", frage:"Worum bat die Sekretärin Weizenbaum, nachdem sie einige Sätze mit ELIZA gewechselt hatte?",
+    optionen:["Den Raum zu verlassen, damit sie ungestört weiterreden konnte","Das Programm abzuschalten, weil es ihr unheimlich war","Ihr eine Kopie für zu Hause zu geben"],
+    richtig:0, erklaerung:"Sie wollte mit ELIZA allein sein. Den Effekt, Maschinen menschliches Verständnis zuzuschreiben, nennt man seither ELIZA-Effekt. Weizenbaum, 1923 in Berlin geboren, wurde später einer der bekanntesten Kritiker blinden Vertrauens in Computer."},
+  transfer:"Eine KI kann sehr verständnisvoll klingen und trotzdem falsch liegen. Ob sie kompetent war, zeigt erst das geprüfte Ergebnis.",
+  zwinker:"Ein paar simple Umformulierungsregeln reichten 1966, damit Menschen sich verstanden fühlten." },
 
-{ tag:9, art:"humor", titel:"Bitte und Danke an eine KI?",
-  text:`<p>Die ewige Frage in der Teeküche: Muss man zu einer KI höflich sein? Die gute Nachricht: Es schadet nicht. Die ehrliche Nachricht: Für die Qualität der Antwort ist <b>Klarheit</b> deutlich wichtiger als Höflichkeit.</p>
-  <p>„Bitte“ vor einem vagen Auftrag macht ihn nicht genauer. Ein präziser Auftrag ohne „Bitte“ funktioniert trotzdem gut. Am besten ist natürlich beides.</p>`,
-  quiz:{frage:"Was verbessert eine KI-Antwort am zuverlässigsten?",
-    optionen:["Ein klarer Auftrag mit Ziel und Kontext","Dreimal „bitte“","Ein Weihnachtsplätzchen neben der Tastatur"],
-    richtig:0, erklaerung:"Klarheit gewinnt. Höflichkeit ist eine schöne Gewohnheit, die wir für die Arbeit mit Menschen ohnehin trainieren sollten."},
-  zwinker:"Das Plätzchen hilft zwar nicht der KI, aber dir. Insofern: auch keine schlechte Wahl." },
+{ tag:9, art:"casa", min:2, titel:"Vier Köpfe, eine Adresse",
+  text:`<p>In CASA stehen dir mehrere Sprachmodell-Familien zur Auswahl: <b>Claude, ChatGPT, Gemini und Mistral</b>. Sie haben unterschiedliche Stärken, und manchmal liefert das eine Modell genau den Gedanken, auf den das andere nicht kommt.</p>
+  <p><b>Der Kniff:</b> Stell eine wichtige Frage zwei Modellen und vergleiche. Widersprechen sie sich, weißt du sofort, wo du genauer hinschauen musst.</p>`,
+  quiz:{typ:"Was folgt daraus?", frage:"Zwei Modelle nennen dir dieselbe Zahl. Was bedeutet das?",
+    optionen:["Die Zahl ist damit bestätigt","Sie ist etwas plausibler, muss bei wichtigen Entscheidungen aber trotzdem geprüft werden","Ein drittes Modell sollte entscheiden"],
+    richtig:1, erklaerung:"Übereinstimmung ist kein Beleg. Modelle lernen aus teils ähnlichen Daten und können denselben Fehler machen. Der Vergleich ist ein gutes Warnsignal bei Widersprüchen, ersetzt aber keine Quelle."},
+  prompt:{gut:"Hier sind zwei Antworten auf dieselbe Frage. Wo stimmen sie überein, wo widersprechen sie sich, und was sollte ich selbst noch prüfen?"},
+  zwinker:"Eine zweite Meinung holt man beim Arzt ein. Bei CASA kostet sie dich nur einen Klick." },
 
-{ tag:10, art:"casa", titel:"Lange Texte? Lass CASA vorlesen, äh, vorsortieren",
-  text:`<p>Ein 30-seitiges Papier, ein langer E-Mail-Verlauf, ein Protokoll mit sieben Tagesordnungspunkten: CASA kann dir helfen, schnell das Wesentliche zu finden. Kopiere den Text hinein und sag dazu, <b>wofür</b> du die Zusammenfassung brauchst.</p>
-  <p>Eine Zusammenfassung für die Führungskraft sieht anders aus als eine für das Team oder für dich selbst als Gedächtnisstütze.</p>`,
-  prompt:{gut:"Fasse den folgenden Text in fünf Stichpunkten für meine Teamleitung zusammen. Danach: Welche drei Punkte erfordern eine Entscheidung oder Rückmeldung von uns? Zitiere dazu die jeweilige Textstelle."},
-  zwinker:"Das Zitat der Textstelle ist dein Sicherheitsgurt: So siehst du sofort, ob CASA richtig gelesen hat." },
+{ tag:10, art:"casa", min:3, titel:"Lange Texte? Lass CASA vorsortieren",
+  text:`<p>Ein 30-seitiges Papier, ein langer E-Mail-Verlauf, ein Protokoll mit sieben Tagesordnungspunkten: CASA hilft dir, schnell das Wesentliche zu finden. Füge den Text ein (sofern er laut internen Vorgaben in CASA darf) und sag dazu, <b>wofür</b> du die Zusammenfassung brauchst.</p>
+  <p>Eine Zusammenfassung für die Führungskraft sieht anders aus als eine für das Team oder für dich als Gedächtnisstütze.</p>`,
+  prompt:{label:"Mini-Experiment in CASA", gut:"Fasse den folgenden Text in fünf Stichpunkten für meine Teamleitung zusammen. Danach: Welche drei Punkte erfordern eine Entscheidung oder Rückmeldung von uns? Nenne jeweils die Textstelle, auf die du dich beziehst."},
+  transfer:"Die genannten Textstellen sind dein Sicherheitsgurt, aber kein Freifahrtschein: Auch angebliche Zitate können ungenau oder erfunden sein. Ein kurzer Blick ins Original lohnt sich immer.",
+  zwinker:"Das Protokoll mit sieben Tagesordnungspunkten liest CASA übrigens ohne Seufzen." },
 
-{ tag:11, art:"wissen", titel:"Der erste echte Bug hatte Flügel",
-  text:`<p>Am 9. September 1947 fand das Team um <b>Grace Hopper</b> an der Harvard-Rechenmaschine Mark II die Ursache einer Störung: eine Motte, eingeklemmt in einem Relais. Sie wurde ins Logbuch geklebt, mit dem Vermerk „First actual case of bug being found“.</p>
-  <p>Das Wort „Bug“ für technische Fehler gab es schon vorher, schon Thomas Edison benutzte es. Die Motte machte den Begriff aber unsterblich. Das Logbuch samt Motte liegt heute in der Smithsonian Institution.</p>`,
-  quiz:{frage:"Was klebt im berühmten Logbuch von 1947?",
-    optionen:["Eine Motte","Ein Kaugummi","Ein Kaffeefleck in Käferform"],
-    richtig:0, erklaerung:"Eine echte Motte. Grace Hopper war übrigens auch Pionierin der Programmiersprachen und eine Admiralin der US Navy."},
+{ tag:11, art:"wissen", min:2, titel:"Der erste echte Bug",
+  text:`<p>Am 9. September 1947 suchte das Team um <b>Grace Hopper</b> an der Harvard-Rechenmaschine Mark II nach der Ursache einer Störung. Fündig wurden sie in einem Relais. Der Übeltäter kam ins Logbuch, mit dem Vermerk „First actual case of bug being found“.</p>
+  <p>Das Wort „Bug“ für technische Fehler gab es schon vorher, schon Thomas Edison benutzte es. Dieser Fund machte den Begriff aber unsterblich. Das Logbuch liegt heute in der Smithsonian Institution.</p>`,
+  quiz:{typ:"Schätzfrage", frage:"Was klebt seit 1947 im berühmten Logbuch?",
+    optionen:["Eine Motte","Eine verschmorte Sicherung","Eine Kakerlake"],
+    richtig:0, erklaerung:"Eine echte Motte, eingeklemmt in einem Relais. Grace Hopper war außerdem Pionierin der Programmiersprachen und brachte es bei der US Navy bis zur Admiralin."},
+  transfer:"Auch technische Systeme brauchen Kontrolle. Wer KI-Ergebnisse nutzt, behält die Verantwortung dafür.",
   zwinker:"Wenn CASA heute einen Fehler macht, schau bitte trotzdem nicht im Server nach Insekten." },
 
-{ tag:12, art:"tipp", titel:"Perspektivwechsel per Prompt",
-  text:`<p>Eine der stärksten KI-Techniken braucht gar kein Spezialwissen: Lass die KI deinen Entwurf aus einer <b>anderen Brille</b> anschauen. Etwa aus Sicht einer skeptischen Kundin, eines kritischen Prüfers oder einer neuen Kollegin, die das Thema noch nicht kennt.</p>
+{ tag:12, art:"tipp", min:5, titel:"Die Perspektivwechsel-Challenge",
+  text:`<p>Eine der stärksten KI-Techniken braucht kein Spezialwissen: Lass die KI deinen Entwurf durch eine <b>andere Brille</b> anschauen. Etwa aus Sicht einer skeptischen Kundin, eines kritischen Prüfers oder einer neuen Kollegin, die das Thema noch nicht kennt.</p>
   <p>So findest du blinde Flecken, bevor andere sie finden.</p>`,
-  prompt:{gut:"Lies meinen Entwurf aus Sicht einer skeptischen Kundin, die zum ersten Mal von Bausparen hört. Was versteht sie nicht? Was macht sie misstrauisch? Was würde sie als Erstes fragen?"},
+  prompt:{gut:"Lies meinen Entwurf aus drei Perspektiven: einer skeptischen Kundin, die zum ersten Mal von Bausparen hört, einem kritischen Prüfer und einer neuen Kollegin. Was versteht jede nicht, was stört sie, was würde sie als Erstes fragen?"},
+  challenge:"Nimm einen eigenen Textentwurf, der in CASA bearbeitet werden darf, und lass ihn aus drei Perspektiven beurteilen. Welche hat dir die überraschendste Erkenntnis geliefert? Teile sie im Wissensraum KI, vielleicht inspirierst du jemanden aus einem ganz anderen Bereich.",
   zwinker:"Funktioniert auch mit „aus Sicht meines Vorstands“. Auf eigenes Risiko." },
 
-{ tag:13, art:"wissen", titel:"Der erste Computer stand in Berlin",
-  text:`<p>1941 stellte <b>Konrad Zuse</b> in Berlin die <b>Z3</b> fertig: der erste funktionsfähige, frei programmierbare und vollautomatische Digitalrechner der Welt. Sie rechnete mit dem Binärsystem und bestand aus rund 2.600 Relais.</p>
+/* ---------- Woche 3: Neue Möglichkeiten entdecken ---------- */
+{ tag:13, art:"wissen", min:2, titel:"Der erste Computer stand in Berlin",
+  text:`<p>1941 stellte <b>Konrad Zuse</b> in Berlin die <b>Z3</b> fertig: der erste funktionsfähige, frei programmierbare und vollautomatische Digitalrechner der Welt. Sie rechnete im Binärsystem und bestand aus rund 2.600 Relais, also elektromechanischen Schaltern.</p>
   <p>Das Original wurde 1943 bei einem Luftangriff zerstört. Ein Nachbau steht heute im Deutschen Museum in München.</p>`,
-  quiz:{frage:"Woraus bestand Zuses Z3 im Wesentlichen?",
-    optionen:["Aus rund 2.600 Relais","Aus Mikrochips","Aus Lochkarten und Holzzahnrädern"],
-    richtig:0, erklaerung:"Relais, also elektromechanische Schalter. Für eine Multiplikation brauchte die Z3 etwa drei Sekunden. Heutige Rechner schaffen in dieser Zeit Milliarden."},
+  quiz:{typ:"Schätzfrage", frage:"Wie lange brauchte die Z3 für eine einzige Multiplikation?",
+    optionen:["Etwa drei Sekunden","Etwa drei Minuten","Etwa drei Hundertstelsekunden"],
+    richtig:0, erklaerung:"Rund drei Sekunden. Heutige Rechner schaffen in dieser Zeit Milliarden Rechenschritte."},
   zwinker:"Die Z3 hatte vermutlich weniger Rechenleistung als die Grußkarte, die dir dieses Jahr „Jingle Bells“ vorspielt." },
 
-{ tag:14, art:"humor", titel:"Die erste KI war ein Mensch in einer Kiste",
+{ tag:14, art:"humor", min:2, titel:"Der Schachautomat mit Geheimnis",
   text:`<p>1770 präsentierte Wolfgang von Kempelen am Wiener Hof den <b>„Schachtürken“</b>: einen Automaten in Gestalt eines Mannes, der gegen Menschen Schach spielte und meistens gewann. Er tourte jahrzehntelang durch Europa und Amerika. Napoleon soll gegen ihn verloren haben.</p>
-  <p>Das Geheimnis: Im Kasten saß ein versteckter, sehr guter Schachspieler. Amazon benannte seine Plattform für kleine Klickarbeiten später nach ihm: „Mechanical Turk“.</p>`,
-  quiz:{frage:"Wie gewann der Schachtürke seine Partien?",
-    optionen:["Ein versteckter Mensch spielte im Kasten","Ausgefeilte Zahnrad-Logik","Er bestach den Gegner mit Sachertorte"],
-    richtig:0, erklaerung:"Ein Mensch im Kasten. Hinter manch heutiger „KI-Magie“ steckt übrigens ebenfalls viel menschliche Arbeit, etwa beim Bewerten und Aufbereiten von Trainingsdaten."},
+  <p>Wie das funktionierte, rätselte das Publikum über Jahrzehnte.</p>`,
+  quiz:{typ:"Schätzfrage", frage:"Wie gewann der Schachtürke seine Partien?",
+    optionen:["Ein versteckter Schachspieler steuerte ihn aus dem Kasten","Ein ausgeklügeltes Uhrwerk mit gespeicherten Zugfolgen","Magnete unter dem Brett lenkten einstudierte Partien"],
+    richtig:0, erklaerung:"Im Kasten saß ein sehr guter Schachspieler. Amazon benannte seine Plattform für kleine Klickarbeiten später nach ihm: „Mechanical Turk“."},
+  transfer:"Auch hinter heutiger KI steckt viel unsichtbare menschliche Arbeit, etwa beim Bewerten und Aufbereiten von Trainingsdaten.",
   zwinker:"Bei CASA sitzt garantiert niemand im Serverschrank. Wir haben nachgesehen." },
 
-{ tag:15, art:"casa", titel:"Dein geschützter Raum für Arbeitsinhalte",
-  text:`<p>Öffentliche KI-Dienste im Web sind praktisch, aber für Arbeitsinhalte die falsche Adresse. CASA ist unsere eigene, abgesicherte Umgebung: Die Daten bleiben in der EU, und CASA ist für unsere Arbeit freigegeben.</p>
-  <p><b>Die Faustregel:</b> Alles, was mit unserer Arbeit zu tun hat, gehört in CASA und nicht in ein beliebiges Webtool. Welche Inhalte du verarbeiten darfst, regeln unsere internen Vorgaben. Im Zweifel: kurz nachschauen oder nachfragen.</p>`,
-  quiz:{frage:"Du willst einen internen Entwurf von einer KI überarbeiten lassen. Wohin damit?",
-    optionen:["In CASA","In die kostenlose KI-App auf dem Privathandy","Ausgedruckt an den Weihnachtsmann"],
-    richtig:0, erklaerung:"In CASA. Dafür gibt es sie."},
-  zwinker:"Der Weihnachtsmann hält sich zwar an Verschwiegenheit, sitzt aber außerhalb der EU." },
-
-{ tag:16, art:"tipp", titel:"Weiterreden statt neu anfangen",
+{ tag:15, art:"tipp", min:2, titel:"Weiterreden statt neu anfangen",
   text:`<p>Die erste Antwort ist selten die beste, und das ist völlig normal. Statt frustriert von vorn zu beginnen, gib <b>Feedback wie einem Kollegen</b>: Was passt, was fehlt, was soll anders werden?</p>
   <ul>
     <li>„Kürzer, und die Zahlen in eine Tabelle.“</li>
     <li>„Der zweite Absatz ist gut, den Rest bitte sachlicher.“</li>
     <li>„Gib mir drei Varianten mit unterschiedlichem Ton.“</li>
   </ul>`,
-  zwinker:"Gute Ergebnisse entstehen im Dialog. Beim Plätzchenbacken übrigens auch: Erst das dritte Blech wird richtig gut." },
+  quiz:{typ:"Was bringt dich ans Ziel?", frage:"Die erste Antwort passt nur zur Hälfte. Was führt am schnellsten zu einem guten Ergebnis?",
+    optionen:["Konkret sagen, was gut ist und was sich ändern soll","Einen neuen Chat starten und den gleichen Prompt noch einmal schicken","Schreiben: „Mach es bitte besser“"],
+    richtig:0, erklaerung:"Konkretes Feedback im selben Chat nutzt alles, was schon da ist. Ein neuer Chat mit gleichem Prompt liefert oft nur eine ähnlich halbe Antwort."},
+  zwinker:"Beim Plätzchenbacken ist es genauso: Erst das dritte Blech wird richtig gut." },
 
-{ tag:17, art:"wissen", titel:"Die Prophezeiung von 1958",
-  text:`<p>1958 stellte der Psychologe <b>Frank Rosenblatt</b> das <b>Perzeptron</b> vor, ein frühes künstliches neuronales Netz, das lernen konnte, einfache Muster zu unterscheiden. Die New York Times berichtete euphorisch: Die Marine erwarte einen Computer, der eines Tages laufen, sprechen, sehen, schreiben, sich selbst reproduzieren und sich seiner selbst bewusst sein könne.</p>
+{ tag:16, art:"humor", min:1, titel:"Bitte und Danke an eine KI?",
+  text:`<p>Die ewige Frage in der Teeküche: Muss man zu einer KI höflich sein? Die gute Nachricht: Es schadet nicht. Die ehrliche Nachricht: Für die Qualität der Antwort zählt vor allem <b>Klarheit</b>.</p>
+  <p>Ein „Bitte“ vor einem vagen Auftrag macht ihn nicht genauer. Ein präziser Auftrag funktioniert auch ohne. Am schönsten ist natürlich beides.</p>`,
+  quiz:{typ:"Was wirkt am stärksten?", frage:"Was verbessert eine KI-Antwort am zuverlässigsten?",
+    optionen:["Ein klarer Auftrag mit Ziel und Kontext","Eine besonders höfliche Formulierung","Wichtige Wörter in GROSSBUCHSTABEN"],
+    richtig:0, erklaerung:"Klarheit gewinnt. Höflichkeit ist trotzdem eine schöne Gewohnheit, die uns im Umgang mit Menschen ohnehin guttut."},
+  zwinker:"Das Weihnachtsplätzchen neben der Tastatur hilft zwar nicht der KI, aber dir." },
+
+{ tag:17, art:"wissen", min:2, titel:"Die Prophezeiung von 1958",
+  text:`<p>1958 stellte der Psychologe <b>Frank Rosenblatt</b> das <b>Perzeptron</b> vor, ein frühes künstliches neuronales Netz, das lernen konnte, einfache Muster zu unterscheiden. Die New York Times berichtete darüber mit großer Euphorie.</p>
   <p>Es folgten Ernüchterung und lange Phasen, in denen neuronale Netze als Sackgasse galten. Heute stecken genau diese Ideen, stark weiterentwickelt, in jedem modernen Sprachmodell.</p>`,
-  quiz:{frage:"Welche Idee von 1958 steckt heute in modernen Sprachmodellen?",
-    optionen:["Künstliche neuronale Netze","Lochkarten-Speicher","Röhrenfernseher"],
-    richtig:0, erklaerung:"Neuronale Netze. Die Idee war ihrer Zeit gut 50 Jahre voraus, es fehlten Rechenleistung und Daten."},
-  zwinker:"Laufen kann CASA übrigens bis heute nicht. Sprechen und schreiben dafür ganz ordentlich." },
+  quiz:{typ:"Schätzfrage", frage:"Was sollte ein solcher Computer laut dem Zeitungsbericht von 1958 eines Tages können?",
+    optionen:["Laufen, sprechen, sehen, schreiben und sich seiner selbst bewusst sein","Den Schachweltmeister besiegen","Das Wetter ein Jahr im Voraus vorhersagen"],
+    richtig:0, erklaerung:"Laufen, sprechen, sehen, schreiben, sich selbst reproduzieren und sich seiner Existenz bewusst sein. Einiges davon ist heute Realität, anderes weiterhin Science-Fiction."},
+  zwinker:"Laufen kann CASA bis heute nicht. Sprechen und schreiben dafür ganz ordentlich." },
 
-{ tag:18, art:"humor", titel:"Erklär’s der Gummiente",
+{ tag:18, art:"humor", min:3, titel:"Erklär’s der Gummiente",
   text:`<p>In der Softwareentwicklung gibt es eine bewährte Methode namens <b>Rubber Duck Debugging</b>: Man erklärt sein Problem Zeile für Zeile einer Gummiente. Oft fällt einem die Lösung mitten im Erklären selbst ein. Bekannt wurde die Methode durch das Buch „The Pragmatic Programmer“ von 1999.</p>
-  <p>Eine KI ist eine Gummiente, die zurückfragt. Nutze das: Erklär ihr dein Problem und bitte sie ausdrücklich, <b>nicht sofort zu lösen</b>, sondern erst nachzufragen.</p>`,
-  prompt:{gut:"Ich erkläre dir gleich ein Problem. Löse es noch nicht. Stell mir stattdessen Fragen, die mir helfen, es selbst besser zu verstehen."},
-  zwinker:"Gummienten sind geduldig, aber sie geben kein Feedback. CASA schon. Die Ente bleibt trotzdem ein schönes Schreibtisch-Accessoire." },
+  <p>Eine KI ist eine Gummiente, die zurückfragt. Nutze das: Erklär ihr dein Problem und bitte sie ausdrücklich, <b>noch nicht zu lösen</b>, sondern erst nachzufragen.</p>`,
+  prompt:{label:"Mini-Experiment in CASA", gut:"Ich erkläre dir gleich ein Problem. Löse es noch nicht. Stell mir stattdessen Fragen, die mir helfen, es selbst besser zu verstehen."},
+  zwinker:"Die Gummiente bleibt trotzdem ein schönes Schreibtisch-Accessoire." },
 
-{ tag:19, art:"casa", titel:"Lass dich interviewen",
-  text:`<p>Du weißt, was du willst, aber nicht, wie du es formulieren sollst? Dreh den Spieß um: Lass CASA <b>dir die Fragen stellen</b>. So klärt ihr gemeinsam den Auftrag, bevor CASA loslegt, und das Ergebnis passt beim ersten Mal deutlich besser.</p>`,
-  prompt:{gut:"Ich möchte eine Präsentation für unser Teammeeting vorbereiten. Bevor du etwas erstellst: Stell mir nacheinander die Fragen, die du brauchst, um ein wirklich passendes Ergebnis zu liefern. Immer nur eine Frage auf einmal."},
-  zwinker:"„Immer nur eine Frage auf einmal“ ist der heimliche Star dieses Prompts. Sonst bekommst du einen Fragebogen mit zwölf Punkten." },
+/* ---------- Woche 4: KI zur Gewohnheit machen ---------- */
+{ tag:19, art:"wissen", min:3, titel:"Kann eine Maschine kreativ sein?",
+  text:`<p>Lange bevor es Computer gab, schrieb <b>Ada Lovelace</b> ausführliche Notizen zur „Analytical Engine“ von Charles Babbage. Darin steht ein Ablauf zur Berechnung von Bernoulli-Zahlen, der heute als erstes Computerprogramm gilt. Gebaut wurde die Maschine nie.</p>
+  <p>Lovelace hielt fest, die Maschine könne nichts wirklich Neues erschaffen, sie tue nur, was man ihr aufträgt. Alan Turing nannte das 1950 „Lady Lovelace’s Objection“. Die Debatte läuft bis heute.</p>`,
+  quiz:{typ:"Schätzfrage", frage:"In welchem Jahr veröffentlichte Ada Lovelace das erste Computerprogramm?",
+    optionen:["1843","1893","1943"],
+    richtig:0, erklaerung:"1843, also fast hundert Jahre bevor Konrad Zuse seine Z3 fertigstellte."},
+  challenge:"Was meinst du: Ist das, was CASA schreibt, neu oder geschickt neu kombiniert? Und spielt das für deine Arbeit überhaupt eine Rolle? Deine Meinung ist im Wissensraum KI herzlich willkommen.",
+  zwinker:"Die erste Programmiererin hatte keinen Computer. Wer heute über langsame Rechner klagt, möge kurz innehalten." },
 
-{ tag:20, art:"wissen", titel:"Wofür steht das T in GPT?",
+{ tag:20, art:"wissen", min:2, titel:"Wofür steht das T in GPT?",
   text:`<p>2017 veröffentlichten acht Forschende bei Google einen Aufsatz mit dem selbstbewussten Titel <b>„Attention Is All You Need“</b>. Darin stellten sie eine neue Architektur für neuronale Netze vor. Sie erlaubt es, beim Verarbeiten eines Wortes gezielt auf alle anderen Wörter im Text zu „achten“.</p>
-  <p>Diese Architektur ist die Grundlage praktisch aller heutigen Sprachmodelle, ganz gleich, welcher Anbieter dahintersteht.</p>`,
-  quiz:{frage:"Wofür steht das T in GPT?",
-    optionen:["Transformer","Turbo","Tannenbaum"],
-    richtig:0, erklaerung:"Transformer. GPT bedeutet „Generative Pre-trained Transformer“: ein Modell, das Text erzeugt, vorab trainiert wurde und auf der Transformer-Architektur beruht."},
-  zwinker:"Einer der meistzitierten Fachaufsätze der Informatik, mit einer Beatles-Anspielung im Titel. Wissenschaft kann auch Pop." },
+  <p>Diese Architektur ist die Grundlage praktisch aller heutigen Sprachmodelle, ganz gleich, welcher Anbieter dahintersteht. Der Aufsatz gehört zu den meistzitierten Arbeiten der Informatik.</p>`,
+  quiz:{typ:"Was steckt dahinter?", frage:"Wofür steht das T in GPT?",
+    optionen:["Transformer","Token","Training"],
+    richtig:0, erklaerung:"Transformer. GPT bedeutet „Generative Pre-trained Transformer“: ein Modell, das Text erzeugt, vorab trainiert wurde und auf der Transformer-Architektur beruht. Token und Training passen thematisch, stecken aber in anderen Buchstaben."},
+  zwinker:"Acht Leute, ein Aufsatz, und die halbe Tech-Welt baut seitdem um. So viel Wirkung wünscht man jedem Projektpapier." },
 
-{ tag:21, art:"tipp", titel:"Sag, wie es aussehen soll",
-  text:`<p>Am kürzesten Tag des Jahres ein Tipp, der Zeit spart: Gib das <b>Format</b> gleich mit vor. Die KI liefert dann nicht einfach „einen Text“, sondern genau die Form, die du weiterverwenden kannst.</p>
+{ tag:21, art:"tipp", min:2, titel:"Sag, wie es aussehen soll",
+  text:`<p>Am kürzesten Tag des Jahres ein Tipp, der Zeit spart: Gib das <b>Format</b> gleich mit vor. Die KI liefert dann genau die Form, die du weiterverwenden kannst.</p>
   <ul>
     <li>„Als Tabelle mit den Spalten Thema, Verantwortlich, Termin.“</li>
     <li>„Als E-Mail mit Betreffzeile, maximal 120 Wörter.“</li>
     <li>„Als drei Stichpunkte, die auf eine Folie passen.“</li>
   </ul>`,
+  prompt:{label:"Mini-Experiment in CASA", gut:"Mach aus meinen folgenden Notizen eine Tabelle mit den Spalten Aufgabe, Verantwortlich und Termin. Wo etwas fehlt, schreib „offen“."},
   zwinker:"Wer kein Format vorgibt, bekommt häufig fünf Absätze mit Zwischenüberschriften und einem Fazit. Das Fazit lautet dann sinngemäß: Es kommt darauf an." },
 
-{ tag:22, art:"wissen", titel:"Der KI-Winter – passend zur Jahreszeit",
-  text:`<p>Auf große Versprechen folgte in der KI-Geschichte mehrmals Frost. Als <b>KI-Winter</b> bezeichnet man Phasen, in denen Begeisterung und Forschungsgelder einbrachen, weil die Erwartungen zu hoch waren.</p>
-  <p>Der erste kam in den 1970er-Jahren, unter anderem nach dem kritischen Lighthill-Bericht von 1973 in Großbritannien. Ein zweiter folgte Ende der 1980er, als sogenannte Expertensysteme die Hoffnungen nicht erfüllten.</p>`,
-  quiz:{frage:"Was löste die KI-Winter vor allem aus?",
-    optionen:["Zu hohe Erwartungen, die nicht erfüllt wurden","Ausgefallene Heizungen in Rechenzentren","Ein Mangel an Glühwein auf Fachkonferenzen"],
-    richtig:0, erklaerung:"Überzogene Erwartungen. Eine Lehre, die bis heute gilt: KI nüchtern einschätzen, konkret ausprobieren, Wirkung prüfen."},
-  zwinker:"Für den aktuellen KI-Frühling empfehlen wir: Begeisterung ja, Hype nein. Und warme Socken für alle Fälle." },
+{ tag:22, art:"wissen", min:2, titel:"Der KI-Winter, passend zur Jahreszeit",
+  text:`<p>Auf große Versprechen folgte in der KI-Geschichte mehrmals Frost. Als <b>KI-Winter</b> bezeichnet man Phasen, in denen Begeisterung und Forschungsgelder einbrachen, weil die Erwartungen zu hoch waren.</p>`,
+  quiz:{typ:"Schätzfrage", frage:"Wie viele große KI-Winter zählt man üblicherweise?",
+    optionen:["Zwei","Einen","Fünf"],
+    richtig:0, erklaerung:"Meist spricht man von zwei: in den 1970er-Jahren, unter anderem nach dem kritischen Lighthill-Bericht von 1973 in Großbritannien, und Ende der 1980er, als sogenannte Expertensysteme die Hoffnungen nicht erfüllten."},
+  transfer:"Begeisterung ja, Hype nein: KI nüchtern einschätzen, konkret ausprobieren und am tatsächlichen Nutzen messen.",
+  zwinker:"Für den aktuellen KI-Frühling empfehlen wir trotzdem warme Socken, man weiß ja nie." },
 
-{ tag:23, art:"casa", titel:"Du bist nicht allein",
+{ tag:23, art:"casa", min:3, titel:"Du bist nicht allein",
   text:`<p>Fragen zu CASA, eine Idee für einen Einsatzfall oder ein Prompt, der einfach nicht will? Dafür gibt es die <b>KI-Enabler</b> in den Bereichen. Sie helfen dir, selbst weiterzukommen, und kennen die typischen Stolperstellen.</p>
-  <p>Im <b>Wissensraum KI</b> tauschen sich Kolleginnen und Kollegen aus, teilen Prompts und Erfahrungen. Schau rein, stell Fragen, teile, was bei dir funktioniert.</p>`,
+  <p>Im <b>Wissensraum KI</b> tauschen sich Kolleginnen und Kollegen aus, teilen Prompts und Erfahrungen.</p>`,
+  challenge:"Welcher Kniff aus diesem Kalender hat dir am meisten gebracht? Teile deinen Lieblings-Prompt im Wissensraum KI, gern mit einem Satz, wofür du ihn nutzt.",
   zwinker:"Der beste Prompt des Jahres stammt vielleicht von jemandem aus dem Nachbarbüro. Fragen kostet nichts, nicht einmal Tokens." },
 
-{ tag:24, art:"fest", titel:"Frohe Weihnachten!",
-  text:`<p>24 Türchen, 24 Kniffe, ein paar Motten, ein Schachtürke und eine Gummiente: Danke, dass du dabei warst!</p>
+{ tag:24, art:"fest", min:2, titel:"Frohe Weihnachten!",
+  text:`<p>24 Türchen, ein paar Motten, ein Schachtürke und eine Gummiente: Danke, dass du dabei warst!</p>
   <p>Zum Abschluss hat CASA ein Gedicht beigesteuert. Wir haben es nur ganz wenig redigiert:</p>
   <div class="prompt"><span class="label">CASA dichtet</span>
   Ich kenn kein Internet, kein Wetter, keinen Schnee,<br>
@@ -459,6 +521,7 @@ const TUERCHEN = [
   so wird aus uns ein Team, das zählt.<br>
   Und nun: Bildschirm aus, die Kerzen an,<br>
   das ist der beste Prompt, den man schreiben kann.</div>
+  <p>Alle Prompts aus dem Kalender findest du gesammelt unter <b>„Meine Prompt-Sammlung“</b> oben auf der Seite, als kleine Arbeitshilfe fürs neue Jahr.</p>
   <p>Wir wünschen dir erholsame Feiertage und einen guten Start ins neue Jahr.</p>
   <p><b>Dein Team KI-Strategie und Innovation</b></p>`,
   zwinker:"Der wichtigste Tipp für die Feiertage: Manche Dinge sollte man nicht delegieren. Plätzchen essen zum Beispiel." }
@@ -545,7 +608,9 @@ function hinweisSetzen(){
     el.textContent = rest===1 ? "Morgen geht’s los! Das erste Türchen öffnet am 1. Dezember."
                               : `Noch ${rest} Tage bis zum ersten Türchen. Vorfreude ist auch eine Freude.`;
   } else if (h.jahr===JAHR && h.monat===12 && h.tag<=24){
-    el.textContent = `Heute ist der ${h.tag}. Dezember: Türchen ${h.tag} wartet auf dich.`;
+    const verpasst = TUERCHEN.filter(t=>t.tag<h.tag && !geoeffnet.has(t.tag)).length;
+    el.textContent = `Heute ist der ${h.tag}. Dezember: Türchen ${h.tag} wartet auf dich.` +
+      (verpasst ? ` Verpasste Türchen bleiben offen, du kannst sie jederzeit nachholen.` : "");
   } else if ((h.jahr===JAHR && h.monat===12) || h.jahr>JAHR){
     el.textContent = "Alle Türchen sind offen. Stöbern ausdrücklich erwünscht!";
   } else {
@@ -586,37 +651,34 @@ function dialogZeigen(t){
   const kopf = document.getElementById("d-kopf");
   kopf.className = "d-kopf " + art.klasse;
   document.getElementById("d-tag").textContent = t.tag;
-  document.getElementById("d-art").textContent = art.emoji + " " + art.name;
+  document.getElementById("d-art").textContent = art.emoji + " " + art.name + (t.min ? " · ca. " + t.min + " Min." : "");
   document.getElementById("d-titel").textContent = t.titel;
   const av = document.getElementById("d-avatar");
   if (t.art==="casa" || t.art==="fest"){ av.style.display=""; avatarEinsetzen(av); } else { av.style.display="none"; }
 
   let html = t.text;
-  if (t.prompt){
-    if (t.prompt.schlecht) html += `<div class="prompt schlecht"><span class="label">So eher nicht</span>${esc(t.prompt.schlecht)}</div>`;
-    if (t.prompt.gut) html += `<div class="prompt"><span class="label">Zum Ausprobieren</span><span class="prompt-text">${esc(t.prompt.gut)}</span><button class="kopieren" type="button">Kopieren</button></div>`;
-  }
   if (t.quiz){
     const q = t.quiz;
     // Antworten mischen, aber stabil pro Tag
     const idx = q.optionen.map((_,i)=>i);
     const rot = t.tag % idx.length;
     const gemischt = idx.slice(rot).concat(idx.slice(0,rot));
-    html += `<div class="quiz"><p class="frage">🎯 ${esc(q.frage)}</p><div class="optionen">` +
+    html += `<div class="quiz">${q.typ ? `<p class="typ">${esc(q.typ)}</p>` : ""}<p class="frage">🎯 ${esc(q.frage)}</p><div class="optionen">` +
       gemischt.map(i=>`<button type="button" data-i="${i}">${esc(q.optionen[i])}</button>`).join("") +
       `</div><p class="aufloesung"></p></div>`;
   }
+  if (t.prompt){
+    if (t.prompt.schlecht) html += `<div class="prompt schlecht"><span class="label">So eher nicht</span>${esc(t.prompt.schlecht)}</div>`;
+    if (t.prompt.gut) html += promptBox(t.prompt.gut, t.prompt.label);
+    html += `<p class="klein">🔒 Beim Ausprobieren gelten unsere internen Vorgaben zur KI-Nutzung.${CASA_URL ? ` <a href="${CASA_URL}" target="_blank" rel="noopener">CASA öffnen →</a>` : ""}</p>`;
+  }
+  if (t.transfer) html += `<div class="box transfer"><span class="label">Und für unseren Alltag?</span>${t.transfer}</div>`;
+  if (t.challenge) html += `<div class="box challenge"><span class="label">🤝 Community-Challenge (freiwillig)</span>${t.challenge}${WISSENSRAUM_URL ? `<br><a href="${WISSENSRAUM_URL}" target="_blank" rel="noopener">Zum Wissensraum KI →</a>` : ""}</div>`;
   if (t.zwinker) html += `<p class="zwinker">😉 ${t.zwinker}</p>`;
   const inhalt = document.getElementById("d-inhalt");
   inhalt.innerHTML = html;
 
-  inhalt.querySelectorAll(".kopieren").forEach(k=>k.addEventListener("click",()=>{
-    const txt = k.parentElement.querySelector(".prompt-text").textContent;
-    const fertig = ()=>{ k.textContent="Kopiert ✓"; setTimeout(()=>k.textContent="Kopieren",1800); };
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(fertig).catch(()=>altKopieren(txt,fertig));
-    } else altKopieren(txt,fertig);
-  }));
+  kopierenAktivieren(inhalt);
   if (t.quiz){
     const auf = inhalt.querySelector(".aufloesung");
     inhalt.querySelectorAll(".quiz button").forEach(btn=>btn.addEventListener("click",()=>{
@@ -644,6 +706,53 @@ function dialogZeigen(t){
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
 }
+function promptBox(text,label){
+  return `<div class="prompt"><span class="label">${esc(label||"Zum Ausprobieren")}</span><span class="prompt-text">${esc(text)}</span><button class="kopieren" type="button">Kopieren</button></div>`;
+}
+function kopierenAktivieren(root){
+  root.querySelectorAll(".kopieren").forEach(k=>k.addEventListener("click",()=>{
+    const txt = k.parentElement.querySelector(".prompt-text").textContent;
+    const fertig = ()=>{ k.textContent="Kopiert ✓"; setTimeout(()=>k.textContent="Kopieren",1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(fertig).catch(()=>altKopieren(txt,fertig));
+    } else altKopieren(txt,fertig);
+  }));
+}
+/* Prompt-Sammlung */
+const sammlung = document.getElementById("sammlung");
+document.getElementById("s-schliessen").addEventListener("click",()=>sammlung.close());
+sammlung.addEventListener("click",e=>{ if (e.target===sammlung) sammlung.close(); });
+document.getElementById("btn-sammlung").addEventListener("click",()=>{
+  const liste = TUERCHEN.filter(t=>t.prompt && t.prompt.gut && istFrei(t.tag) && geoeffnet.has(t.tag));
+  const el = document.getElementById("s-inhalt");
+  if (!liste.length){
+    el.innerHTML = "<p>Noch leer. Jeder Prompt aus einem geöffneten Türchen landet automatisch hier. Bis Weihnachten wächst so deine persönliche Arbeitshilfe.</p>";
+  } else {
+    el.innerHTML = `<p>${liste.length} Prompt${liste.length>1?"s":""} aus deinen geöffneten Türchen, zum Kopieren und Weiterverwenden:</p>` +
+      liste.map(t=>`<div class="sammlung-eintrag"><h3>Türchen ${t.tag}: ${esc(t.titel)}</h3>${promptBox(t.prompt.gut)}</div>`).join("") +
+      `<p class="klein">🔒 Beim Ausprobieren gelten unsere internen Vorgaben zur KI-Nutzung.</p>`;
+    kopierenAktivieren(el);
+  }
+  sammlung.showModal(); sammlung.scrollTop = 0;
+});
+/* Heutiges Türchen */
+function heutigerTag(){
+  if (VORSCHAU) return null;
+  const h = heuteInBerlin();
+  return (h.jahr===JAHR && h.monat===12 && h.tag<=24) ? h.tag : null;
+}
+const btnHeute = document.getElementById("btn-heute");
+btnHeute.addEventListener("click",()=>{
+  let n = heutigerTag();
+  if (n===null){
+    // vor Dezember: nichts; Vorschau oder nach dem 24.: erstes ungeöffnetes Türchen
+    n = TUERCHEN.map(t=>t.tag).find(x=>istFrei(x) && !geoeffnet.has(x)) || (istFrei(24) ? 24 : null);
+  }
+  if (n===null) { document.getElementById("hinweis").textContent = "Noch etwas Geduld: Das erste Türchen öffnet am 1. Dezember."; return; }
+  const b = kalender.querySelector(`[data-tag="${n}"]`);
+  b.scrollIntoView({behavior:"smooth",block:"center"});
+  tuerKlick(b, TUERCHEN.find(x=>x.tag===n));
+});
 function altKopieren(txt,fertig){
   const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
   try{ document.execCommand("copy"); fertig(); }catch(e){} ta.remove();
@@ -694,6 +803,10 @@ function konfetti(anzahl=70){
 
 avatarEinsetzen(document.getElementById("avatar-gross"));
 aufbauen();
+(function(){
+  const h = heuteInBerlin();
+  if (heutigerTag()===null) btnHeute.textContent = (h.jahr===JAHR && h.monat<12 && !VORSCHAU) ? "Startet am 1. Dezember" : "Nächstes Türchen öffnen";
+})();
 </script>
 </body>
 </html>
