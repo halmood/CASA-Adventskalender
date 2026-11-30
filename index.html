@@ -318,8 +318,8 @@ const ARTEN = {
 const TUERCHEN = [
 /* ---------- Woche 1: Neugier wecken ---------- */
 { tag:1, art:"casa", min:3, titel:"Der Kniff, der sofort wirkt",
-  text:`<p>Willkommen zum ersten Türchen! Wir starten mit dem Kniff, der aus unserer Sicht am schnellsten bessere Ergebnisse bringt: Lass CASA <b>dir zuerst die Fragen stellen</b>, bevor sie loslegt.</p>
-  <p>Du musst dann nicht vorab an alles denken. CASA klärt mit dir, was sie wissen muss, und das Ergebnis passt beim ersten Mal deutlich besser.</p>`,
+  text:`<p>Willkommen zum ersten Türchen! Wir starten mit dem Kniff, der aus unserer Sicht am schnellsten bessere Ergebnisse bringt: Lass unsere KI-Assistenz CASA <b>dir zuerst die Fragen stellen</b>, bevor es loslegt.</p>
+  <p>Du musst dann nicht vorab an alles denken. CASA klärt mit dir, was es wissen muss, und das Ergebnis passt beim ersten Mal deutlich besser.</p>`,
   prompt:{label:"Mini-Experiment in CASA", gut:"Ich möchte [deine Aufgabe, z. B. eine Einladung zum Teamfrühstück schreiben]. Bevor du etwas erstellst: Stell mir nacheinander die Fragen, die du für ein wirklich passendes Ergebnis brauchst. Immer nur eine Frage auf einmal."},
   transfer:"Probier es heute mit einer echten, kleinen Aufgabe von deinem Schreibtisch aus. Wenn es hakt: Im Wissensraum KI findest du Hilfe.",
   zwinker:"„Immer nur eine Frage auf einmal“ ist der heimliche Star dieses Prompts. Ohne den Satz bekommst du gern einen Fragebogen mit zwölf Punkten." },
@@ -363,8 +363,8 @@ const TUERCHEN = [
   zwinker:"Sehr ehrgeiziger Projektplan, sehr knappe Ressourcen. Wer das aus eigenen Projekten kennt, darf jetzt wissend nicken." },
 
 { tag:6, art:"casa", min:2, deko:["muetze"], titel:"Nikolaus-Kniff: CASA bringt nur, was im Stiefel ist",
-  text:`<p>Der Nikolaus füllt nur Stiefel, die vor der Tür stehen. CASA ist ähnlich: In ihrer aktuellen Einrichtung hat sie <b>keinen Internetzugang</b>. Sie kennt ihr Trainingswissen und das, was du ihr gibst. Nach gestrigen Nachrichten oder einem neuen Rundschreiben zu fragen, führt also ins Leere oder zu veralteten Antworten.</p>
-  <p><b>So geht’s trotzdem:</b> Lass CASA aufschreiben, welche Informationen ihr fehlen und wonach du suchen solltest. Du recherchierst, fügst die Fundstücke ein, und CASA macht daraus dein Ergebnis.</p>`,
+  text:`<p>Der Nikolaus füllt nur Stiefel, die vor der Tür stehen. CASA ist ähnlich: In seiner aktuellen Einrichtung hat es <b>keinen Internetzugang</b>. Es kennt sein Trainingswissen und das, was du ihm gibst. Nach gestrigen Nachrichten oder einem neuen Rundschreiben zu fragen, führt also ins Leere oder zu veralteten Antworten.</p>
+  <p><b>So geht’s trotzdem:</b> Lass CASA aufschreiben, welche Informationen ihm fehlen und wonach du suchen solltest. Du recherchierst, fügst die Fundstücke ein, und CASA macht daraus dein Ergebnis.</p>`,
   quiz:{typ:"Was tust du?", frage:"Du brauchst eine Einschätzung zu einer Regeländerung von letzter Woche. Was ist mit CASA der beste Weg?",
     optionen:["Den Text der Änderung selbst heraussuchen, in CASA einfügen und dann auswerten lassen","CASA direkt fragen, die Änderung ist sicher schon bekannt","CASA bitten, kurz online nachzusehen"],
     richtig:0, erklaerung:"Ohne Internetzugang kennt CASA die Änderung nicht. Fragst du trotzdem, bekommst du womöglich eine plausibel klingende, aber veraltete Antwort."},
@@ -375,7 +375,7 @@ const TUERCHEN = [
 { tag:7, art:"tipp", min:3, titel:"Selbstbewusst danebenliegen",
   text:`<p>Sprachmodelle erzeugen Texte, die <i>plausibel</i> klingen. Ob sie stimmen, lässt sich am Klang leider nicht erkennen. Manchmal erfindet eine KI Paragrafen, Studien oder Zitate, und zwar im selben souveränen Ton wie alles andere. Das nennt man <b>Halluzination</b>.</p>`,
   quiz:{typ:"Was tust du?", frage:"CASA nennt dir zu einer fachlichen Frage einen passend klingenden Paragrafen samt Fundstelle. Wie gehst du damit um?",
-    optionen:["Ich frage CASA, ob sie sich wirklich sicher ist","Ich prüfe die Angabe in der Originalquelle","Ich stelle dieselbe Frage einem zweiten Modell"],
+    optionen:["Ich frage CASA, ob es sich wirklich sicher ist","Ich prüfe die Angabe in der Originalquelle","Ich stelle dieselbe Frage einem zweiten Modell"],
     richtig:1, erklaerung:"Nachfragen und ein Zweitmodell können Zweifel aufdecken, beweisen aber nichts: Modelle können sich irren, auch gemeinsam und auch nach Rückfrage. Belastbar ist nur die Originalquelle."},
   prompt:{gut:"Markiere in deiner Antwort alle Stellen, bei denen du dir unsicher bist oder die ich anhand einer Quelle prüfen sollte. Wenn du etwas nicht weißt, sag es."},
   zwinker:"Eine KI klingt immer, als hätte sie gründlich recherchiert. Das hat sie mit manchem Meeting-Teilnehmer gemeinsam." },
