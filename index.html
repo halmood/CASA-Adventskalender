@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der CASA-Adventskalender · 24 Türchen KI-Wissen</title>
+<meta name="description" content="24 Türchen KI-Wissen mit Augenzwinkern – vom Team KI-Strategie und Innovation.">
+<style>
+  :root{
+    --rot:#E2001A;          /* Annäherung an HKS 13 */
+    --rot-dunkel:#B40014;
+    --rot-tief:#7A000E;
+    --creme:#FFF8F2;
+    --papier:#FFFFFF;
+    --tinte:#1E1E1E;
+    --grau:#6B6B6B;
+    --linie:#EADBD3;
+    --gold:#F2B33D;
+    --tipp:#1F6F8B;
+    --casa:#E2001A;
+    --wissen:#6A4C93;
+    --humor:#D9822B;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--tinte);
+    background:var(--creme);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ---------- Kopf ---------- */
+  header{
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg,var(--rot) 0%,var(--rot-dunkel) 70%,var(--rot-tief) 100%);
+    color:#fff;padding:2.2rem 1.25rem 3.6rem;
+  }
+  .kopf{max-width:1100px;margin:0 auto;display:flex;gap:1.5rem;align-items:center;position:relative;z-index:2}
+  .avatar{width:96px;height:96px;flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));animation:wippen 4s ease-in-out infinite}
+  .avatar img,.avatar svg{width:100%;height:100%;display:block}
+  @keyframes wippen{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-4px)}}
+  .dachzeile{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 .3rem}
+  h1{font-size:clamp(1.7rem,4.5vw,2.9rem);line-height:1.08;margin:0 0 .5rem;font-weight:800;letter-spacing:-.01em}
+  .unterzeile{margin:0;max-width:46ch;opacity:.95;font-size:1.02rem}
+  .schnee{position:absolute;inset:0;pointer-events:none;z-index:1}
+  .flocke{position:absolute;top:-10px;color:#fff;opacity:.7;animation:fallen linear infinite}
+  @keyframes fallen{to{transform:translateY(240px) translateX(20px)}}
+  .welle{position:absolute;left:0;right:0;bottom:-1px;height:40px;z-index:2}
+
+  main{max-width:1100px;margin:0 auto;padding:1.25rem}
+  /* ---------- Statusleiste ---------- */
+  .status{
+    display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;
+    background:var(--papier);border:1px solid var(--linie);border-radius:var(--radius);
+    padding:.9rem 1.1rem;margin:-2.4rem auto 1.5rem;position:relative;z-index:3;
+    box-shadow:0 8px 24px rgba(122,0,14,.08);
+  }
+  .fortschritt{flex:1 1 260px}
+  .fortschritt-text{font-size:.9rem;color:var(--grau);margin-bottom:.35rem}
+  .fortschritt-text b{color:var(--tinte)}
+  .balken{height:10px;background:#F3E6E0;border-radius:99px;overflow:hidden}
+  .balken span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rot),var(--gold));border-radius:99px;transition:width .6s ease}
+  .legende{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.82rem;color:var(--grau)}
+  .legende i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+  .hinweis{font-size:.9rem;color:var(--grau);margin:0 0 1rem;text-align:center}
+
+  /* ---------- Türchen-Raster ---------- */
+  .kalender{
+    display:grid;gap:.9rem;max-width:900px;margin:0 auto;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+  }
+  @media (max-width:860px){ .kalender{grid-template-columns:repeat(4,minmax(0,1fr))} .tuer.gross{grid-column:auto;aspect-ratio:1/1} }
+  .tuer{
+    position:relative;aspect-ratio:1/1;perspective:900px;
+    border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;
+  }
+  .tuer.gross{grid-column:span 2;aspect-ratio:2/1}
+  .tuer .innen,.tuer .vorne{
+    position:absolute;inset:0;border-radius:var(--radius);
+  }
+  .tuer .innen{
+    background:var(--papier);border:2px dashed var(--linie);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;
+    padding:.5rem;text-align:center;font-size:.8rem;color:var(--grau);
+  }
+  .tuer .innen .emoji{font-size:1.9rem;line-height:1}
+  .tuer .vorne{
+    background:var(--rot);
+    background-image:
+      radial-gradient(circle at 20% 15%,rgba(255,255,255,.18) 0 2px,transparent 3px),
+      radial-gradient(circle at 70% 60%,rgba(255,255,255,.14) 0 2px,transparent 3px),
+      linear-gradient(150deg,var(--rot),var(--rot-dunkel));
+    background-size:46px 46px,58px 58px,100% 100%;
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    transform-origin:left center;transition:transform .7s cubic-bezier(.3,.9,.3,1),box-shadow .2s;
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.18),0 4px 10px rgba(122,0,14,.18);
+    backface-visibility:hidden;
+  }
+  .tuer:nth-child(3n) .vorne{background-color:var(--rot-dunkel);background-image:
+      radial-gradient(circle at 30% 70%,rgba(255,255,255,.16) 0 2px,transparent 3px),
+      linear-gradient(150deg,var(--rot-dunkel),var(--rot-tief));background-size:50px 50px,100% 100%}
+  .tuer:nth-child(4n+1) .vorne{background-image:
+      repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 10px,transparent 10px 20px),
+      linear-gradient(150deg,var(--rot),var(--rot-dunkel));background-size:auto,100% 100%}
+  .nummer{font-size:clamp(2rem,6vw,2.8rem);font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+  .tuer .schleife{position:absolute;top:8px;right:10px;font-size:1rem;opacity:.9}
+  .tuer:hover .vorne,.tuer:focus-visible .vorne{box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 8px 18px rgba(122,0,14,.28);transform:rotateY(-8deg)}
+  .tuer:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:var(--radius)}
+  .tuer.offen .vorne{transform:rotateY(-105deg);box-shadow:none}
+  .tuer.offen:hover .vorne{transform:rotateY(-100deg)}
+  .tuer.zu{cursor:not-allowed}
+  .tuer.zu .vorne{filter:saturate(.55) brightness(.92)}
+  .tuer.zu .schloss{position:absolute;bottom:8px;right:10px;font-size:.9rem;opacity:.85}
+  .tuer.wackeln .vorne{animation:wackeln .45s}
+  @keyframes wackeln{20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
+  .tuer.heute .vorne{box-shadow:inset 0 0 0 3px var(--gold),0 0 0 4px rgba(242,179,61,.35),0 8px 18px rgba(122,0,14,.25)}
+  .tuer.heute:not(.offen) .vorne::after{content:"Heute!";position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:.7rem;font-weight:700;background:var(--gold);color:var(--rot-tief);padding:.1rem .5rem;border-radius:99px;letter-spacing:.03em}
+
+  /* ---------- Dialog ---------- */
+  dialog{
+    border:0;padding:0;border-radius:20px;max-width:640px;width:calc(100% - 2rem);
+    box-shadow:0 30px 80px rgba(0,0,0,.35);background:var(--papier);color:var(--tinte);
+  }
+  dialog::backdrop{background:rgba(40,0,6,.55);backdrop-filter:blur(3px)}
+  dialog[open]{animation:auf .35s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes auf{from{transform:translateY(20px) scale(.96);opacity:0}}
+  .d-kopf{padding:1.2rem 1.4rem 1rem;color:#fff;display:flex;gap:1rem;align-items:center;border-radius:20px 20px 0 0}
+  .d-kopf .tag{font-size:2.6rem;font-weight:800;line-height:1;min-width:2.6ch;text-align:center}
+  .d-kopf .art{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+  .d-kopf h2{margin:.1rem 0 0;font-size:1.3rem;line-height:1.2}
+  .d-kopf .mini-avatar{width:48px;height:48px;margin-left:auto;flex:0 0 auto}
+  .d-inhalt{padding:1.2rem 1.4rem .4rem;font-size:1rem}
+  .d-inhalt p{margin:0 0 .8rem}
+  .d-inhalt ul{margin:0 0 .8rem;padding-left:1.2rem}
+  .d-inhalt li{margin:.2rem 0}
+  .prompt{
+    background:#FBF3EF;border-left:4px solid var(--rot);border-radius:8px;
+    padding:.7rem .9rem;margin:.2rem 0 .9rem;font-size:.95rem;position:relative;
+  }
+  .prompt .label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rot-dunkel);margin-bottom:.2rem}
+  .prompt.schlecht{border-left-color:#B9B9B9;background:#F5F5F5}
+  .prompt.schlecht .label{color:var(--grau)}
+  .kopieren{
+    position:absolute;top:.45rem;right:.5rem;border:1px solid var(--linie);background:#fff;
+    border-radius:6px;font-size:.75rem;padding:.15rem .5rem;cursor:pointer;color:var(--rot-dunkel)
+  }
+  .zwinker{font-size:.92rem;color:var(--grau);font-style:italic;border-top:1px dashed var(--linie);padding-top:.7rem}
+  /* Quiz */
+  .quiz{background:#FFF6E6;border:1px solid #F4DDAF;border-radius:12px;padding:.9rem 1rem;margin:.4rem 0 1rem}
+  .quiz .frage{font-weight:700;margin:0 0 .6rem}
+  .quiz .optionen{display:grid;gap:.45rem}
+  .quiz button{
+    text-align:left;font:inherit;font-size:.95rem;padding:.55rem .8rem;border-radius:9px;
+    border:1.5px solid #EBCB8F;background:#fff;cursor:pointer;transition:background .15s,border-color .15s
+  }
+  .quiz button:hover:not(:disabled){border-color:var(--rot);background:#FFF0F1}
+  .quiz button.richtig{background:#E5F4EA;border-color:#2E8B57}
+  .quiz button.falsch{background:#FDE8EA;border-color:var(--rot);text-decoration:line-through;opacity:.75}
+  .quiz button:disabled{cursor:default;color:var(--tinte)}
+  .aufloesung{margin:.7rem 0 0;font-size:.93rem;display:none}
+  .aufloesung.zeigen{display:block;animation:auf .3s}
+  .d-fuss{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem 1.4rem 1.2rem}
+  .btn{
+    font:inherit;font-weight:700;border:0;border-radius:99px;padding:.6rem 1.2rem;cursor:pointer;
+    background:var(--rot);color:#fff
+  }
+  .btn.leise{background:transparent;color:var(--rot-dunkel);padding-left:0}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  .art-tipp{background:var(--tipp)}
+  .art-casa{background:linear-gradient(135deg,var(--rot),var(--rot-dunkel))}
+  .art-wissen{background:var(--wissen)}
+  .art-humor{background:var(--humor)}
+  .art-fest{background:linear-gradient(135deg,var(--rot-tief),var(--rot) 60%,var(--gold))}
+
+  footer{max-width:1100px;margin:2rem auto 0;padding:1.5rem 1.25rem 2.5rem;color:var(--grau);font-size:.85rem;text-align:center;border-top:1px solid var(--linie)}
+  footer b{color:var(--tinte)}
+
+  .konfetti{position:fixed;top:-12px;width:9px;height:14px;z-index:9999;pointer-events:none;border-radius:2px;animation:konfetti 2.4s ease-in forwards}
+  @keyframes konfetti{to{transform:translateY(105vh) rotate(720deg);opacity:.6}}
+
+  @media (max-width:560px){
+    .kopf{flex-direction:column;align-items:flex-start;gap:.8rem}
+    .avatar{width:72px;height:72px}
+    .kalender{grid-template-columns:repeat(3,1fr);gap:.55rem}
+    .tuer.gross{grid-column:auto;aspect-ratio:1/1}
+    .d-kopf .tag{font-size:2rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="schnee" id="schnee" aria-hidden="true"></div>
+  <div class="kopf">
+    <div class="avatar" id="avatar-gross" aria-hidden="true"></div>
+    <div>
+      <p class="dachzeile">Team KI-Strategie und Innovation präsentiert</p>
+      <h1>Der CASA-Adventskalender</h1>
+      <p class="unterzeile">24 Türchen KI-Wissen mit Augenzwinkern: Praxistipps, CASA-Kniffe, verblüffende Geschichte und eine Prise Humor. Jeden Tag geht ein Türchen auf.</p>
+    </div>
+  </div>
+  <svg class="welle" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 C240,45 480,0 720,18 C960,36 1200,4 1440,22 L1440,40 L0,40 Z" fill="#FFF8F2"/></svg>
+</header>
+
+<main>
+  <section class="status" aria-label="Fortschritt">
+    <div class="fortschritt">
+      <div class="fortschritt-text" id="fortschritt-text">Du hast <b>0 von 24</b> Türchen geöffnet.</div>
+      <div class="balken"><span id="balken"></span></div>
+    </div>
+    <div class="legende" aria-label="Legende">
+      <span><i style="background:var(--tipp)"></i>KI-Tipp</span>
+      <span><i style="background:var(--casa)"></i>CASA-Kniff</span>
+      <span><i style="background:var(--wissen)"></i>Wusstest du?</span>
+      <span><i style="background:var(--humor)"></i>Augenzwinkern</span>
+    </div>
+  </section>
+
+  <p class="hinweis" id="hinweis"></p>
+
+  <section class="kalender" id="kalender" aria-label="Adventskalender-Türchen"></section>
+</main>
+
+<footer>
+  Ein Adventsgruß vom Team <b>KI-Strategie und Innovation</b>.<br>
+  Fragen zu CASA? Deine KI-Enabler helfen gern weiter.
+</footer>
+
+<dialog id="dialog" aria-labelledby="d-titel">
+  <div class="d-kopf" id="d-kopf">
+    <div class="tag" id="d-tag"></div>
+    <div>
+      <div class="art" id="d-art"></div>
+      <h2 id="d-titel"></h2>
+    </div>
+    <div class="mini-avatar" id="d-avatar" aria-hidden="true"></div>
+  </div>
+  <div class="d-inhalt" id="d-inhalt"></div>
+  <div class="d-fuss">
+    <button class="btn leise" id="d-weiter" type="button"></button>
+    <button class="btn" id="d-schliessen" type="button">Schließen</button>
+  </div>
+</dialog>
+
+<script>
+/* =========================================================
+   EINSTELLUNGEN
+   ========================================================= */
+const JAHR = 2026;                 // Kalenderjahr
+const ZEITZONE = "Europe/Berlin";  // Türchen öffnen um 0:00 Uhr deutscher Zeit
+const AVATAR_DATEI = "casa-avatar.png"; // offizielles CASA-Bild hier ablegen
+// Vorschau aller Türchen: Seite mit ?vorschau aufrufen
+const VORSCHAU = new URLSearchParams(location.search).has("vorschau") || window.CASA_VORSCHAU === true;
+
+const ARTEN = {
+  tipp:   {name:"KI-Tipp",       klasse:"art-tipp",   emoji:"💡"},
+  casa:   {name:"CASA-Kniff",    klasse:"art-casa",   emoji:"🏠"},
+  wissen: {name:"Wusstest du?",  klasse:"art-wissen", emoji:"🧠"},
+  humor:  {name:"Augenzwinkern", klasse:"art-humor",  emoji:"😉"},
+  fest:   {name:"Frohe Weihnachten", klasse:"art-fest", emoji:"🎄"}
+};
+
+/* =========================================================
+   INHALTE – 24 Türchen
+   prompt: {gut:"...", schlecht:"..."} wird als Beispiel-Box gezeigt
+   quiz:   {frage, optionen:[...], richtig:Index, erklaerung}
+   ========================================================= */
+const TUERCHEN = [
+{ tag:1, art:"wissen", titel:"Die erste Programmiererin trug Reifrock",
+  text:`<p>1843 veröffentlichte <b>Ada Lovelace</b> ausführliche Notizen zur „Analytical Engine“ von Charles Babbage. Darin steht ein Ablauf zur Berechnung von Bernoulli-Zahlen, der heute als erstes Computerprogramm gilt. Gebaut wurde die Maschine übrigens nie.</p>
+  <p>Lovelace schrieb auch, die Maschine könne nichts wirklich Neues erschaffen, sie tue nur, was man ihr aufträgt. Alan Turing nannte das gut hundert Jahre später „Lady Lovelace’s Objection“ und diskutierte es ausführlich. Die Debatte läuft bis heute.</p>`,
+  quiz:{frage:"Was berechnete das erste Programm der Geschichte?",
+    optionen:["Bernoulli-Zahlen","Zinseszinsen für einen Bausparvertrag","Die Flugbahn von Weihnachtsmann-Schlitten"],
+    richtig:0, erklaerung:"Bernoulli-Zahlen, eine Zahlenfolge aus der Mathematik. Zinseszinsen hätten wir als LBS natürlich auch spannend gefunden."},
+  zwinker:"Die erste Programmiererin hatte keinen Computer. Wer heute über langsame Rechner klagt, möge kurz innehalten." },
+
+{ tag:2, art:"casa", titel:"Vier Köpfe, eine Adresse",
+  text:`<p>In CASA stehen dir mehrere Sprachmodell-Familien zur Auswahl: <b>Claude, ChatGPT, Gemini und Mistral</b>. Sie haben unterschiedliche Stärken, und manchmal liefert das eine Modell genau den Gedanken, auf den das andere nicht kommt.</p>
+  <p><b>Der Kniff:</b> Stell eine wichtige Frage einfach zwei Modellen und vergleiche die Antworten. Wo beide übereinstimmen, stehst du auf festerem Boden. Wo sie sich widersprechen, lohnt sich ein genauer Blick.</p>`,
+  prompt:{gut:"Hier sind zwei Antworten auf dieselbe Frage. Wo stimmen sie überein, wo widersprechen sie sich, und was sollte ich selbst noch prüfen?"},
+  zwinker:"Eine zweite Meinung holt man beim Arzt ein. Bei CASA kostet sie dich nur einen Klick." },
+
+{ tag:3, art:"tipp", titel:"Kontext ist das halbe Ergebnis",
+  text:`<p>Eine KI kennt weder dich noch deine Abteilung noch die Kundin, um die es geht. Alles, was sie nicht weiß, ersetzt sie durch Durchschnitt. Und Durchschnitt klingt eben auch so.</p>
+  <p>Vier Dinge machen fast jeden Auftrag besser: <b>Wer</b> liest das? <b>Wozu</b> brauche ich es? <b>Was</b> weiß ich schon? <b>Wie</b> soll das Ergebnis aussehen?</p>`,
+  prompt:{schlecht:"Schreib eine E-Mail wegen dem Termin.",
+          gut:"Schreib eine kurze, freundliche E-Mail an einen Bestandskunden, dessen Beratungstermin am Donnerstag ausfallen muss. Biete zwei Ersatztermine an (Di 10 Uhr, Mi 15 Uhr). Ton: persönlich, nicht förmlich. Maximal 80 Wörter."},
+  zwinker:"Faustregel: Wenn eine neue Kollegin mit deinem Prompt nicht weiterwüsste, weiß die KI es auch nicht." },
+
+{ tag:4, art:"humor", titel:"Das Erdbeer-Rätsel",
+  text:`<p>Eine Frage, an der Sprachmodelle lange erstaunlich oft scheiterten: <i>„Wie viele r stecken im englischen Wort strawberry?“</i> Die richtige Antwort ist drei. Viele Modelle sagten zwei, und das mit großer Überzeugung.</p>
+  <p>Der Grund ist technisch: Sprachmodelle lesen keine einzelnen Buchstaben, sondern <b>Tokens</b>, also Wortstücke wie „straw“ und „berry“. Buchstaben zählen ist für sie ungefähr so, als müsstest du die Rosinen in einem Stollen zählen, ohne ihn anzuschneiden.</p>`,
+  quiz:{frage:"Warum tun sich Sprachmodelle mit Buchstabenzählen schwer?",
+    optionen:["Sie sehen Wortstücke (Tokens) statt einzelner Buchstaben","Sie haben eine Obstallergie","Buchstaben zählen steht nicht in ihrer Stellenbeschreibung"],
+    richtig:0, erklaerung:"Genau: Tokens. Deshalb gilt: Zählen, Rechnen und exakte Zeichenarbeit lieber nachprüfen oder die KI ausdrücklich Schritt für Schritt vorgehen lassen."},
+  zwinker:"Neuere Modelle haben dazugelernt. Testen darfst du es trotzdem, für die Wissenschaft." },
+
+{ tag:5, art:"wissen", titel:"Ein Sommer, zehn Leute, das Problem gelöst?",
+  text:`<p>1955 beantragten John McCarthy, Marvin Minsky, Nathaniel Rochester und Claude Shannon Geld für ein Forschungstreffen am Dartmouth College. Im Antrag tauchte erstmals der Begriff <b>„Artificial Intelligence“</b> auf. Das Treffen fand im Sommer 1956 statt und gilt als Geburtsstunde der KI-Forschung.</p>
+  <p>Geplant war eine Studie über zwei Monate mit zehn Personen. Die Antragsteller waren zuversichtlich, in dieser Zeit erhebliche Fortschritte zu erzielen, etwa dabei, Maschinen Sprache benutzen zu lassen.</p>`,
+  quiz:{frage:"Wie lange sollte die Dartmouth-Studie laut Antrag dauern?",
+    optionen:["Zwei Monate","Zwei Jahre","Bis zur Rente"],
+    richtig:0, erklaerung:"Zwei Monate. Bis Maschinen halbwegs flüssig mit uns sprechen, vergingen dann gut 65 Jahre."},
+  zwinker:"Sehr ehrgeiziger Projektplan, sehr knappe Ressourcen. Wer das aus eigenen Projekten kennt, darf jetzt wissend nicken." },
+
+{ tag:6, art:"casa", titel:"Nikolaus-Kniff: CASA bringt nur, was im Stiefel ist",
+  text:`<p>Der Nikolaus füllt nur Stiefel, die vor der Tür stehen. CASA ist ähnlich: Sie hat <b>keinen Internetzugang</b> und kennt nur ihr Trainingswissen plus das, was du ihr gibst. Nach aktuellen Zinsen, gestrigen Nachrichten oder dem neuesten Rundschreiben zu fragen, führt also ins Leere oder zu veralteten Antworten.</p>
+  <p><b>So geht’s trotzdem:</b> Lass CASA aufschreiben, welche Informationen ihr fehlen und wonach du suchen solltest. Du recherchierst, kopierst die Fundstücke hinein, und CASA macht daraus dein Ergebnis.</p>`,
+  prompt:{gut:"Bevor du antwortest: Welche aktuellen Informationen fehlen dir für eine verlässliche Antwort? Nenne sie als Liste und schlage mir passende Suchbegriffe vor. Ich liefere die Infos nach."},
+  zwinker:"Leere Stiefel bleiben leer. Das gilt für Nikoläuse und Sprachmodelle gleichermaßen." },
+
+{ tag:7, art:"tipp", titel:"Selbstbewusst danebenliegen",
+  text:`<p>Sprachmodelle erzeugen Texte, die <i>plausibel</i> klingen. Meistens stimmt das Plausible auch. Manchmal erfindet eine KI aber Paragrafen, Studien oder Zitate, und zwar im selben souveränen Ton wie alles andere. Das nennt man <b>Halluzination</b>.</p>
+  <ul>
+    <li>Zahlen, Namen, Fundstellen immer selbst prüfen.</li>
+    <li>Ausdrücklich erlauben, dass die KI „weiß ich nicht“ sagen darf.</li>
+    <li>Nach Unsicherheiten fragen statt nur nach Antworten.</li>
+  </ul>`,
+  prompt:{gut:"Markiere in deiner Antwort alle Stellen, bei denen du dir unsicher bist oder die ich anhand einer Quelle prüfen sollte. Wenn du etwas nicht weißt, sag es."},
+  zwinker:"Eine KI klingt immer, als hätte sie gründlich recherchiert. Das hat sie mit manchem Meeting-Teilnehmer gemeinsam." },
+
+{ tag:8, art:"wissen", titel:"ELIZA und die Bitte um Privatsphäre",
+  text:`<p>1966 stellte <b>Joseph Weizenbaum</b> am MIT das Programm ELIZA vor. Es spielte eine Psychotherapeutin, indem es Sätze nach einfachen Mustern umformulierte: Aus „Ich bin traurig“ wurde „Warum sind Sie traurig?“. Echtes Verständnis steckte nicht dahinter.</p>
+  <p>Trotzdem nahmen Menschen ELIZA ernst. Weizenbaum berichtete, seine Sekretärin habe ihn gebeten, den Raum zu verlassen, damit sie sich in Ruhe mit dem Programm unterhalten könne. Den Effekt, Maschinen menschliches Verständnis zuzuschreiben, nennt man seither <b>ELIZA-Effekt</b>.</p>`,
+  quiz:{frage:"Wo wurde Joseph Weizenbaum geboren?",
+    optionen:["In Berlin","In Boston","Im Silicon Valley"],
+    richtig:0, erklaerung:"In Berlin, 1923. Seine Familie floh 1936 in die USA. Später wurde er einer der bekanntesten Kritiker eines blinden Vertrauens in Computer und kehrte im Alter nach Berlin zurück."},
+  zwinker:"Ein paar simple Umformulierungsregeln reichten 1966, damit Menschen sich verstanden fühlten. Merke: Freundlich klingen heißt noch lange nicht verstehen." },
+
+{ tag:9, art:"humor", titel:"Bitte und Danke an eine KI?",
+  text:`<p>Die ewige Frage in der Teeküche: Muss man zu einer KI höflich sein? Die gute Nachricht: Es schadet nicht. Die ehrliche Nachricht: Für die Qualität der Antwort ist <b>Klarheit</b> deutlich wichtiger als Höflichkeit.</p>
+  <p>„Bitte“ vor einem vagen Auftrag macht ihn nicht genauer. Ein präziser Auftrag ohne „Bitte“ funktioniert trotzdem gut. Am besten ist natürlich beides.</p>`,
+  quiz:{frage:"Was verbessert eine KI-Antwort am zuverlässigsten?",
+    optionen:["Ein klarer Auftrag mit Ziel und Kontext","Dreimal „bitte“","Ein Weihnachtsplätzchen neben der Tastatur"],
+    richtig:0, erklaerung:"Klarheit gewinnt. Höflichkeit ist eine schöne Gewohnheit, die wir für die Arbeit mit Menschen ohnehin trainieren sollten."},
+  zwinker:"Das Plätzchen hilft zwar nicht der KI, aber dir. Insofern: auch keine schlechte Wahl." },
+
+{ tag:10, art:"casa", titel:"Lange Texte? Lass CASA vorlesen, äh, vorsortieren",
+  text:`<p>Ein 30-seitiges Papier, ein langer E-Mail-Verlauf, ein Protokoll mit sieben Tagesordnungspunkten: CASA kann dir helfen, schnell das Wesentliche zu finden. Kopiere den Text hinein und sag dazu, <b>wofür</b> du die Zusammenfassung brauchst.</p>
+  <p>Eine Zusammenfassung für die Führungskraft sieht anders aus als eine für das Team oder für dich selbst als Gedächtnisstütze.</p>`,
+  prompt:{gut:"Fasse den folgenden Text in fünf Stichpunkten für meine Teamleitung zusammen. Danach: Welche drei Punkte erfordern eine Entscheidung oder Rückmeldung von uns? Zitiere dazu die jeweilige Textstelle."},
+  zwinker:"Das Zitat der Textstelle ist dein Sicherheitsgurt: So siehst du sofort, ob CASA richtig gelesen hat." },
+
+{ tag:11, art:"wissen", titel:"Der erste echte Bug hatte Flügel",
+  text:`<p>Am 9. September 1947 fand das Team um <b>Grace Hopper</b> an der Harvard-Rechenmaschine Mark II die Ursache einer Störung: eine Motte, eingeklemmt in einem Relais. Sie wurde ins Logbuch geklebt, mit dem Vermerk „First actual case of bug being found“.</p>
+  <p>Das Wort „Bug“ für technische Fehler gab es schon vorher, schon Thomas Edison benutzte es. Die Motte machte den Begriff aber unsterblich. Das Logbuch samt Motte liegt heute in der Smithsonian Institution.</p>`,
+  quiz:{frage:"Was klebt im berühmten Logbuch von 1947?",
+    optionen:["Eine Motte","Ein Kaugummi","Ein Kaffeefleck in Käferform"],
+    richtig:0, erklaerung:"Eine echte Motte. Grace Hopper war übrigens auch Pionierin der Programmiersprachen und eine Admiralin der US Navy."},
+  zwinker:"Wenn CASA heute einen Fehler macht, schau bitte trotzdem nicht im Server nach Insekten." },
+
+{ tag:12, art:"tipp", titel:"Perspektivwechsel per Prompt",
+  text:`<p>Eine der stärksten KI-Techniken braucht gar kein Spezialwissen: Lass die KI deinen Entwurf aus einer <b>anderen Brille</b> anschauen. Etwa aus Sicht einer skeptischen Kundin, eines kritischen Prüfers oder einer neuen Kollegin, die das Thema noch nicht kennt.</p>
+  <p>So findest du blinde Flecken, bevor andere sie finden.</p>`,
+  prompt:{gut:"Lies meinen Entwurf aus Sicht einer skeptischen Kundin, die zum ersten Mal von Bausparen hört. Was versteht sie nicht? Was macht sie misstrauisch? Was würde sie als Erstes fragen?"},
+  zwinker:"Funktioniert auch mit „aus Sicht meines Vorstands“. Auf eigenes Risiko." },
+
+{ tag:13, art:"wissen", titel:"Der erste Computer stand in Berlin",
+  text:`<p>1941 stellte <b>Konrad Zuse</b> in Berlin die <b>Z3</b> fertig: der erste funktionsfähige, frei programmierbare und vollautomatische Digitalrechner der Welt. Sie rechnete mit dem Binärsystem und bestand aus rund 2.600 Relais.</p>
+  <p>Das Original wurde 1943 bei einem Luftangriff zerstört. Ein Nachbau steht heute im Deutschen Museum in München.</p>`,
+  quiz:{frage:"Woraus bestand Zuses Z3 im Wesentlichen?",
+    optionen:["Aus rund 2.600 Relais","Aus Mikrochips","Aus Lochkarten und Holzzahnrädern"],
+    richtig:0, erklaerung:"Relais, also elektromechanische Schalter. Für eine Multiplikation brauchte die Z3 etwa drei Sekunden. Heutige Rechner schaffen in dieser Zeit Milliarden."},
+  zwinker:"Die Z3 hatte vermutlich weniger Rechenleistung als die Grußkarte, die dir dieses Jahr „Jingle Bells“ vorspielt." },
+
+{ tag:14, art:"humor", titel:"Die erste KI war ein Mensch in einer Kiste",
+  text:`<p>1770 präsentierte Wolfgang von Kempelen am Wiener Hof den <b>„Schachtürken“</b>: einen Automaten in Gestalt eines Mannes, der gegen Menschen Schach spielte und meistens gewann. Er tourte jahrzehntelang durch Europa und Amerika. Napoleon soll gegen ihn verloren haben.</p>
+  <p>Das Geheimnis: Im Kasten saß ein versteckter, sehr guter Schachspieler. Amazon benannte seine Plattform für kleine Klickarbeiten später nach ihm: „Mechanical Turk“.</p>`,
+  quiz:{frage:"Wie gewann der Schachtürke seine Partien?",
+    optionen:["Ein versteckter Mensch spielte im Kasten","Ausgefeilte Zahnrad-Logik","Er bestach den Gegner mit Sachertorte"],
+    richtig:0, erklaerung:"Ein Mensch im Kasten. Hinter manch heutiger „KI-Magie“ steckt übrigens ebenfalls viel menschliche Arbeit, etwa beim Bewerten und Aufbereiten von Trainingsdaten."},
+  zwinker:"Bei CASA sitzt garantiert niemand im Serverschrank. Wir haben nachgesehen." },
+
+{ tag:15, art:"casa", titel:"Dein geschützter Raum für Arbeitsinhalte",
+  text:`<p>Öffentliche KI-Dienste im Web sind praktisch, aber für Arbeitsinhalte die falsche Adresse. CASA ist unsere eigene, abgesicherte Umgebung: Die Daten bleiben in der EU, und CASA ist für unsere Arbeit freigegeben.</p>
+  <p><b>Die Faustregel:</b> Alles, was mit unserer Arbeit zu tun hat, gehört in CASA und nicht in ein beliebiges Webtool. Welche Inhalte du verarbeiten darfst, regeln unsere internen Vorgaben. Im Zweifel: kurz nachschauen oder nachfragen.</p>`,
+  quiz:{frage:"Du willst einen internen Entwurf von einer KI überarbeiten lassen. Wohin damit?",
+    optionen:["In CASA","In die kostenlose KI-App auf dem Privathandy","Ausgedruckt an den Weihnachtsmann"],
+    richtig:0, erklaerung:"In CASA. Dafür gibt es sie."},
+  zwinker:"Der Weihnachtsmann hält sich zwar an Verschwiegenheit, sitzt aber außerhalb der EU." },
+
+{ tag:16, art:"tipp", titel:"Weiterreden statt neu anfangen",
+  text:`<p>Die erste Antwort ist selten die beste, und das ist völlig normal. Statt frustriert von vorn zu beginnen, gib <b>Feedback wie einem Kollegen</b>: Was passt, was fehlt, was soll anders werden?</p>
+  <ul>
+    <li>„Kürzer, und die Zahlen in eine Tabelle.“</li>
+    <li>„Der zweite Absatz ist gut, den Rest bitte sachlicher.“</li>
+    <li>„Gib mir drei Varianten mit unterschiedlichem Ton.“</li>
+  </ul>`,
+  zwinker:"Gute Ergebnisse entstehen im Dialog. Beim Plätzchenbacken übrigens auch: Erst das dritte Blech wird richtig gut." },
+
+{ tag:17, art:"wissen", titel:"Die Prophezeiung von 1958",
+  text:`<p>1958 stellte der Psychologe <b>Frank Rosenblatt</b> das <b>Perzeptron</b> vor, ein frühes künstliches neuronales Netz, das lernen konnte, einfache Muster zu unterscheiden. Die New York Times berichtete euphorisch: Die Marine erwarte einen Computer, der eines Tages laufen, sprechen, sehen, schreiben, sich selbst reproduzieren und sich seiner selbst bewusst sein könne.</p>
+  <p>Es folgten Ernüchterung und lange Phasen, in denen neuronale Netze als Sackgasse galten. Heute stecken genau diese Ideen, stark weiterentwickelt, in jedem modernen Sprachmodell.</p>`,
+  quiz:{frage:"Welche Idee von 1958 steckt heute in modernen Sprachmodellen?",
+    optionen:["Künstliche neuronale Netze","Lochkarten-Speicher","Röhrenfernseher"],
+    richtig:0, erklaerung:"Neuronale Netze. Die Idee war ihrer Zeit gut 50 Jahre voraus, es fehlten Rechenleistung und Daten."},
+  zwinker:"Laufen kann CASA übrigens bis heute nicht. Sprechen und schreiben dafür ganz ordentlich." },
+
+{ tag:18, art:"humor", titel:"Erklär’s der Gummiente",
+  text:`<p>In der Softwareentwicklung gibt es eine bewährte Methode namens <b>Rubber Duck Debugging</b>: Man erklärt sein Problem Zeile für Zeile einer Gummiente. Oft fällt einem die Lösung mitten im Erklären selbst ein. Bekannt wurde die Methode durch das Buch „The Pragmatic Programmer“ von 1999.</p>
+  <p>Eine KI ist eine Gummiente, die zurückfragt. Nutze das: Erklär ihr dein Problem und bitte sie ausdrücklich, <b>nicht sofort zu lösen</b>, sondern erst nachzufragen.</p>`,
+  prompt:{gut:"Ich erkläre dir gleich ein Problem. Löse es noch nicht. Stell mir stattdessen Fragen, die mir helfen, es selbst besser zu verstehen."},
+  zwinker:"Gummienten sind geduldig, aber sie geben kein Feedback. CASA schon. Die Ente bleibt trotzdem ein schönes Schreibtisch-Accessoire." },
+
+{ tag:19, art:"casa", titel:"Lass dich interviewen",
+  text:`<p>Du weißt, was du willst, aber nicht, wie du es formulieren sollst? Dreh den Spieß um: Lass CASA <b>dir die Fragen stellen</b>. So klärt ihr gemeinsam den Auftrag, bevor CASA loslegt, und das Ergebnis passt beim ersten Mal deutlich besser.</p>`,
+  prompt:{gut:"Ich möchte eine Präsentation für unser Teammeeting vorbereiten. Bevor du etwas erstellst: Stell mir nacheinander die Fragen, die du brauchst, um ein wirklich passendes Ergebnis zu liefern. Immer nur eine Frage auf einmal."},
+  zwinker:"„Immer nur eine Frage auf einmal“ ist der heimliche Star dieses Prompts. Sonst bekommst du einen Fragebogen mit zwölf Punkten." },
+
+{ tag:20, art:"wissen", titel:"Wofür steht das T in GPT?",
+  text:`<p>2017 veröffentlichten acht Forschende bei Google einen Aufsatz mit dem selbstbewussten Titel <b>„Attention Is All You Need“</b>. Darin stellten sie eine neue Architektur für neuronale Netze vor. Sie erlaubt es, beim Verarbeiten eines Wortes gezielt auf alle anderen Wörter im Text zu „achten“.</p>
+  <p>Diese Architektur ist die Grundlage praktisch aller heutigen Sprachmodelle, ganz gleich, welcher Anbieter dahintersteht.</p>`,
+  quiz:{frage:"Wofür steht das T in GPT?",
+    optionen:["Transformer","Turbo","Tannenbaum"],
+    richtig:0, erklaerung:"Transformer. GPT bedeutet „Generative Pre-trained Transformer“: ein Modell, das Text erzeugt, vorab trainiert wurde und auf der Transformer-Architektur beruht."},
+  zwinker:"Einer der meistzitierten Fachaufsätze der Informatik, mit einer Beatles-Anspielung im Titel. Wissenschaft kann auch Pop." },
+
+{ tag:21, art:"tipp", titel:"Sag, wie es aussehen soll",
+  text:`<p>Am kürzesten Tag des Jahres ein Tipp, der Zeit spart: Gib das <b>Format</b> gleich mit vor. Die KI liefert dann nicht einfach „einen Text“, sondern genau die Form, die du weiterverwenden kannst.</p>
+  <ul>
+    <li>„Als Tabelle mit den Spalten Thema, Verantwortlich, Termin.“</li>
+    <li>„Als E-Mail mit Betreffzeile, maximal 120 Wörter.“</li>
+    <li>„Als drei Stichpunkte, die auf eine Folie passen.“</li>
+  </ul>`,
+  zwinker:"Wer kein Format vorgibt, bekommt häufig fünf Absätze mit Zwischenüberschriften und einem Fazit. Das Fazit lautet dann sinngemäß: Es kommt darauf an." },
+
+{ tag:22, art:"wissen", titel:"Der KI-Winter – passend zur Jahreszeit",
+  text:`<p>Auf große Versprechen folgte in der KI-Geschichte mehrmals Frost. Als <b>KI-Winter</b> bezeichnet man Phasen, in denen Begeisterung und Forschungsgelder einbrachen, weil die Erwartungen zu hoch waren.</p>
+  <p>Der erste kam in den 1970er-Jahren, unter anderem nach dem kritischen Lighthill-Bericht von 1973 in Großbritannien. Ein zweiter folgte Ende der 1980er, als sogenannte Expertensysteme die Hoffnungen nicht erfüllten.</p>`,
+  quiz:{frage:"Was löste die KI-Winter vor allem aus?",
+    optionen:["Zu hohe Erwartungen, die nicht erfüllt wurden","Ausgefallene Heizungen in Rechenzentren","Ein Mangel an Glühwein auf Fachkonferenzen"],
+    richtig:0, erklaerung:"Überzogene Erwartungen. Eine Lehre, die bis heute gilt: KI nüchtern einschätzen, konkret ausprobieren, Wirkung prüfen."},
+  zwinker:"Für den aktuellen KI-Frühling empfehlen wir: Begeisterung ja, Hype nein. Und warme Socken für alle Fälle." },
+
+{ tag:23, art:"casa", titel:"Du bist nicht allein",
+  text:`<p>Fragen zu CASA, eine Idee für einen Einsatzfall oder ein Prompt, der einfach nicht will? Dafür gibt es die <b>KI-Enabler</b> in den Bereichen. Sie helfen dir, selbst weiterzukommen, und kennen die typischen Stolperstellen.</p>
+  <p>Im <b>Wissensraum KI</b> tauschen sich Kolleginnen und Kollegen aus, teilen Prompts und Erfahrungen. Schau rein, stell Fragen, teile, was bei dir funktioniert.</p>`,
+  zwinker:"Der beste Prompt des Jahres stammt vielleicht von jemandem aus dem Nachbarbüro. Fragen kostet nichts, nicht einmal Tokens." },
+
+{ tag:24, art:"fest", titel:"Frohe Weihnachten!",
+  text:`<p>24 Türchen, 24 Kniffe, ein paar Motten, ein Schachtürke und eine Gummiente: Danke, dass du dabei warst!</p>
+  <p>Zum Abschluss hat CASA ein Gedicht beigesteuert. Wir haben es nur ganz wenig redigiert:</p>
+  <div class="prompt"><span class="label">CASA dichtet</span>
+  Ich kenn kein Internet, kein Wetter, keinen Schnee,<br>
+  doch gib mir Kontext, und ich weiß, wohin ich geh.<br>
+  Ich zähle schlecht die r im Erdbeerwort,<br>
+  doch Briefe, Listen, Tabellen schreib ich sofort.<br>
+  Drum prüf, was ich sage, und frag, wenn was fehlt,<br>
+  so wird aus uns ein Team, das zählt.<br>
+  Und nun: Bildschirm aus, die Kerzen an,<br>
+  das ist der beste Prompt, den man schreiben kann.</div>
+  <p>Wir wünschen dir erholsame Feiertage und einen guten Start ins neue Jahr.</p>
+  <p><b>Dein Team KI-Strategie und Innovation</b></p>`,
+  zwinker:"Der wichtigste Tipp für die Feiertage: Manche Dinge sollte man nicht delegieren. Plätzchen essen zum Beispiel." }
+];
+
+/* Anordnung der Türchen im Raster (klassisch durcheinander) */
+const REIHENFOLGE = [14,3,24,9,1,20,6,17,11,22,4,15,8,19,2,12,23,7,16,5,10,21,13,18];
+
+/* =========================================================
+   CASA-Avatar: offizielles Bild, sonst gezeichneter Platzhalter
+   ========================================================= */
+const AVATAR_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M50 8 L92 44 L82 44 L82 90 L18 90 L18 44 L8 44 Z" fill="#fff" stroke="#7A000E" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50 16 L84 45 L76 45 L76 84 L24 84 L24 45 L16 45 Z" fill="#E2001A"/>
+  <circle cx="40" cy="58" r="5" fill="#fff"/><circle cx="60" cy="58" r="5" fill="#fff"/>
+  <circle cx="41" cy="59" r="2.4" fill="#1E1E1E"/><circle cx="61" cy="59" r="2.4" fill="#1E1E1E"/>
+  <path d="M40 70 Q50 78 60 70" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M30 22 Q50 2 70 22 L64 26 Q50 14 36 26 Z" fill="#fff"/>
+  <circle cx="50" cy="8" r="5" fill="#fff"/>
+</svg>`;
+function avatarEinsetzen(el){
+  const img = new Image();
+  img.alt = "";
+  img.onload = () => { el.innerHTML = ""; el.appendChild(img); };
+  img.onerror = () => { el.innerHTML = AVATAR_SVG; };
+  el.innerHTML = AVATAR_SVG;
+  img.src = AVATAR_DATEI;
+}
+
+/* =========================================================
+   Datum & Speicher
+   ========================================================= */
+function heuteInBerlin(){
+  const teile = new Intl.DateTimeFormat("de-DE",{timeZone:ZEITZONE,year:"numeric",month:"numeric",day:"numeric"})
+    .formatToParts(new Date()).reduce((a,t)=>(a[t.type]=t.value,a),{});
+  return {jahr:+teile.year, monat:+teile.month, tag:+teile.day};
+}
+function istFrei(tag){
+  if (VORSCHAU) return true;
+  const h = heuteInBerlin();
+  if (h.jahr > JAHR) return true;
+  if (h.jahr < JAHR) return false;
+  return h.monat === 12 && h.tag >= tag;
+}
+const SPEICHER = "casa-advent-" + JAHR;
+function geoeffnetLaden(){ try{ return new Set(JSON.parse(localStorage.getItem(SPEICHER)||"[]")); }catch(e){ return new Set(); } }
+function geoeffnetSpeichern(){ try{ localStorage.setItem(SPEICHER, JSON.stringify([...geoeffnet])); }catch(e){} }
+const geoeffnet = geoeffnetLaden();
+
+/* =========================================================
+   Aufbau
+   ========================================================= */
+const kalender = document.getElementById("kalender");
+function aufbauen(){
+  const h = heuteInBerlin();
+  REIHENFOLGE.forEach(nr=>{
+    const t = TUERCHEN.find(x=>x.tag===nr);
+    const art = ARTEN[t.art];
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tuer" + (nr===24 ? " gross" : "");
+    b.dataset.tag = nr;
+    const frei = istFrei(nr);
+    if (!frei) b.classList.add("zu");
+    if (geoeffnet.has(nr) && frei) b.classList.add("offen");
+    if (h.jahr===JAHR && h.monat===12 && h.tag===nr) b.classList.add("heute");
+    b.setAttribute("aria-label", `Türchen ${nr}` + (frei ? "" : ", noch verschlossen"));
+    b.innerHTML = `
+      <span class="innen"><span class="emoji">${art.emoji}</span><span>${art.name}</span></span>
+      <span class="vorne"><span class="nummer">${nr}</span>${nr===24?'<span class="schleife">🎁</span>':""}${frei?"":'<span class="schloss">🔒</span>'}</span>`;
+    b.addEventListener("click",()=>tuerKlick(b,t));
+    kalender.appendChild(b);
+  });
+  fortschritt();
+  hinweisSetzen();
+}
+
+function hinweisSetzen(){
+  const el = document.getElementById("hinweis");
+  if (VORSCHAU){ el.textContent = "Vorschau-Modus: Alle Türchen lassen sich öffnen."; return; }
+  const h = heuteInBerlin();
+  if (h.jahr===JAHR && h.monat===11){
+    const rest = 30 - h.tag + 1;
+    el.textContent = rest===1 ? "Morgen geht’s los! Das erste Türchen öffnet am 1. Dezember."
+                              : `Noch ${rest} Tage bis zum ersten Türchen. Vorfreude ist auch eine Freude.`;
+  } else if (h.jahr===JAHR && h.monat===12 && h.tag<=24){
+    el.textContent = `Heute ist der ${h.tag}. Dezember: Türchen ${h.tag} wartet auf dich.`;
+  } else if ((h.jahr===JAHR && h.monat===12) || h.jahr>JAHR){
+    el.textContent = "Alle Türchen sind offen. Stöbern ausdrücklich erwünscht!";
+  } else {
+    el.textContent = "Der Kalender startet am 1. Dezember.";
+  }
+}
+
+function fortschritt(){
+  const n = [...geoeffnet].filter(istFrei).length;
+  document.getElementById("fortschritt-text").innerHTML = `Du hast <b>${n} von 24</b> Türchen geöffnet.` + (n===24 ? " Respekt! 🎉" : "");
+  document.getElementById("balken").style.width = (n/24*100) + "%";
+}
+
+function tuerKlick(b,t){
+  if (!istFrei(t.tag)){
+    b.classList.remove("wackeln"); void b.offsetWidth; b.classList.add("wackeln");
+    const sprueche = ["Na, na, na! Noch nicht dran.","Geduld ist auch eine Kompetenz.","Auch CASA kann nicht in die Zukunft schauen.","Schön versucht! Dieses Türchen klemmt noch."];
+    document.getElementById("hinweis").textContent = `Türchen ${t.tag}: ` + sprueche[t.tag % sprueche.length];
+    return;
+  }
+  const neu = !geoeffnet.has(t.tag);
+  b.classList.add("offen");
+  geoeffnet.add(t.tag); geoeffnetSpeichern(); fortschritt();
+  setTimeout(()=>dialogZeigen(t), neu ? 450 : 0);
+  if (neu && t.tag===24) konfetti();
+}
+
+/* =========================================================
+   Dialog
+   ========================================================= */
+const dlg = document.getElementById("dialog");
+let aktuell = null;
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function dialogZeigen(t){
+  aktuell = t;
+  const art = ARTEN[t.art];
+  const kopf = document.getElementById("d-kopf");
+  kopf.className = "d-kopf " + art.klasse;
+  document.getElementById("d-tag").textContent = t.tag;
+  document.getElementById("d-art").textContent = art.emoji + " " + art.name;
+  document.getElementById("d-titel").textContent = t.titel;
+  const av = document.getElementById("d-avatar");
+  if (t.art==="casa" || t.art==="fest"){ av.style.display=""; avatarEinsetzen(av); } else { av.style.display="none"; }
+
+  let html = t.text;
+  if (t.prompt){
+    if (t.prompt.schlecht) html += `<div class="prompt schlecht"><span class="label">So eher nicht</span>${esc(t.prompt.schlecht)}</div>`;
+    if (t.prompt.gut) html += `<div class="prompt"><span class="label">Zum Ausprobieren</span><span class="prompt-text">${esc(t.prompt.gut)}</span><button class="kopieren" type="button">Kopieren</button></div>`;
+  }
+  if (t.quiz){
+    const q = t.quiz;
+    // Antworten mischen, aber stabil pro Tag
+    const idx = q.optionen.map((_,i)=>i);
+    const rot = t.tag % idx.length;
+    const gemischt = idx.slice(rot).concat(idx.slice(0,rot));
+    html += `<div class="quiz"><p class="frage">🎯 ${esc(q.frage)}</p><div class="optionen">` +
+      gemischt.map(i=>`<button type="button" data-i="${i}">${esc(q.optionen[i])}</button>`).join("") +
+      `</div><p class="aufloesung"></p></div>`;
+  }
+  if (t.zwinker) html += `<p class="zwinker">😉 ${t.zwinker}</p>`;
+  const inhalt = document.getElementById("d-inhalt");
+  inhalt.innerHTML = html;
+
+  inhalt.querySelectorAll(".kopieren").forEach(k=>k.addEventListener("click",()=>{
+    const txt = k.parentElement.querySelector(".prompt-text").textContent;
+    const fertig = ()=>{ k.textContent="Kopiert ✓"; setTimeout(()=>k.textContent="Kopieren",1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(fertig).catch(()=>altKopieren(txt,fertig));
+    } else altKopieren(txt,fertig);
+  }));
+  if (t.quiz){
+    const auf = inhalt.querySelector(".aufloesung");
+    inhalt.querySelectorAll(".quiz button").forEach(btn=>btn.addEventListener("click",()=>{
+      const i = +btn.dataset.i;
+      const richtig = i===t.quiz.richtig;
+      inhalt.querySelectorAll(".quiz button").forEach(x=>{
+        x.disabled = true;
+        if (+x.dataset.i===t.quiz.richtig) x.classList.add("richtig");
+      });
+      if (!richtig) btn.classList.add("falsch");
+      auf.innerHTML = (richtig ? "<b>Richtig!</b> " : "<b>Knapp daneben.</b> ") + esc(t.quiz.erklaerung);
+      auf.classList.add("zeigen");
+      if (richtig) konfetti(18);
+    }));
+  }
+
+  const weiter = document.getElementById("d-weiter");
+  const naechster = t.tag + 1;
+  if (naechster<=24 && istFrei(naechster)){
+    weiter.textContent = `Weiter zu Türchen ${naechster} →`; weiter.style.visibility="visible";
+  } else if (naechster<=24){
+    weiter.textContent = `Türchen ${naechster} öffnet morgen`; weiter.style.visibility="visible";
+  } else { weiter.style.visibility="hidden"; }
+
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+function altKopieren(txt,fertig){
+  const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); fertig(); }catch(e){} ta.remove();
+}
+document.getElementById("d-schliessen").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{ if (e.target===dlg) dlg.close(); });
+document.getElementById("d-weiter").addEventListener("click",()=>{
+  if (!aktuell) return;
+  const n = aktuell.tag + 1;
+  if (n<=24 && istFrei(n)){
+    const b = kalender.querySelector(`[data-tag="${n}"]`);
+    const neu = !geoeffnet.has(n);
+    b.classList.add("offen"); geoeffnet.add(n); geoeffnetSpeichern(); fortschritt();
+    if (neu && n===24) konfetti();
+    dialogZeigen(TUERCHEN.find(x=>x.tag===n));
+  } else { dlg.close(); }
+});
+
+/* =========================================================
+   Effekte
+   ========================================================= */
+function konfetti(anzahl=70){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const farben = ["#E2001A","#F2B33D","#FFFFFF","#B40014","#6A4C93"];
+  for (let i=0;i<anzahl;i++){
+    const k = document.createElement("div");
+    k.className = "konfetti";
+    k.style.left = Math.random()*100 + "vw";
+    k.style.background = farben[i % farben.length];
+    k.style.animationDelay = (Math.random()*0.6) + "s";
+    k.style.animationDuration = (1.8 + Math.random()*1.4) + "s";
+    document.body.appendChild(k);
+    setTimeout(()=>k.remove(), 3800);
+  }
+}
+(function schnee(){
+  const s = document.getElementById("schnee");
+  for (let i=0;i<26;i++){
+    const f = document.createElement("span");
+    f.className = "flocke"; f.textContent = i%3 ? "•" : "❄";
+    f.style.left = Math.random()*100 + "%";
+    f.style.fontSize = (6 + Math.random()*10) + "px";
+    f.style.animationDuration = (6 + Math.random()*8) + "s";
+    f.style.animationDelay = (-Math.random()*12) + "s";
+    s.appendChild(f);
+  }
+})();
+
+avatarEinsetzen(document.getElementById("avatar-gross"));
+aufbauen();
+</script>
+</body>
+</html>
