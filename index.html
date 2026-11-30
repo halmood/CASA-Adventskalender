@@ -248,7 +248,7 @@
     </div>
   </section>
 
-  <p class="datenhinweis">🔒 Bitte beachte beim Ausprobieren der Prompts unsere internen Vorgaben zur KI-Nutzung und Datenverarbeitung.</p>
+  <p class="datenhinweis">🔒 Arbeitsinhalte bitte nur in CASA oder im S-KIPilot.</p>
   <p class="hinweis" id="hinweis"></p>
 
   <section class="kalender" id="kalender" aria-label="Adventskalender-Türchen"></section>
@@ -339,20 +339,21 @@ const TUERCHEN = [
   challenge:"Stell die Frage zwei verschiedenen Modellen in CASA, einmal mit und einmal ohne „Buchstabe für Buchstabe“. Wer zählt richtig? (Die Lösung: 5.) Teile dein Ergebnis im Wissensraum KI.",
   zwinker:"Neuere Modelle haben dazugelernt. Testen darfst du es trotzdem, für die Wissenschaft." },
 
-{ tag:4, art:"casa", min:2, titel:"Dein geschützter Raum, mit Spielregeln",
-  text:`<p>Öffentliche KI-Dienste im Web sind praktisch, aber für Arbeitsinhalte tabu. <b>CASA</b> ist unsere eigene, abgesicherte Umgebung, die Daten bleiben in der EU. Für die Arbeit mit KI ist CASA deshalb die richtige Adresse.</p>
-  <p>Wichtig: Auch in CASA ist nicht automatisch jeder Inhalt erlaubt. Welche Daten du dort verarbeiten darfst, regeln unsere <b>internen Vorgaben zur KI-Nutzung</b>. Im Zweifel kurz nachschauen oder beim Team KI-Strategie und Innovation nachfragen.</p>`,
-  quiz:{typ:"Was tust du?", frage:"Du möchtest einen internen Entwurf von einer KI überarbeiten lassen. Was ist der richtige Weg?",
-    optionen:["CASA nutzen, nachdem du geprüft hast, dass die Inhalte laut internen Vorgaben dafür zulässig sind","CASA nutzen, denn dort ist grundsätzlich alles erlaubt","Ein öffentliches KI-Tool nutzen, solange du vorher die Namen entfernst"],
-    richtig:0, erklaerung:"CASA ist der richtige Ort, die internen Vorgaben sind der Rahmen. Namen zu entfernen reicht für öffentliche Tools nicht: Auch ohne Namen können Inhalte vertraulich sein."},
+{ tag:4, art:"casa", min:2, titel:"Zwei sichere Häfen für deine Arbeit",
+  text:`<p>Kostenlose KI-Apps im Netz sind verlockend: schnell geöffnet, schnell gefragt. Für Arbeitsinhalte sind sie trotzdem tabu, denn was du dort eingibst, verlässt unser Haus.</p>
+  <p>Für interne Inhalte haben wir zwei sichere Häfen: <b>CASA</b> und den <b>S-KIPilot</b>. Beide laufen in geschützten Umgebungen, die für unsere Arbeit gedacht sind.</p>
+  <p><b>Die Faustregel:</b> Intern bleibt intern, also Arbeitsinhalte nur in CASA oder im S-KIPilot.</p>`,
+  quiz:{typ:"Was tust du?", frage:"Du möchtest schnell eine interne Abteilungsinfo umformulieren lassen. Auf dem Handy ist schon eine KI-App offen. Was tust du?",
+    optionen:["Ich öffne CASA oder den S-KIPilot","Ich nutze die App und lösche den Chat danach","Ich nutze die App und entferne vorher alle Namen"],
+    richtig:0, erklaerung:"Löschen und Anonymisieren klingen vernünftig, kommen aber zu spät, denn der Text ist dann schon übertragen. Interne Infos können außerdem auch ohne Namen vertraulich sein."},
   zwinker:"Der Weihnachtsmann hält sich zwar an Verschwiegenheit, sitzt aber außerhalb der EU." },
 
 { tag:5, art:"wissen", min:2, titel:"Ein Sommer, zehn Leute, das Problem gelöst?",
   text:`<p>1955 beantragten John McCarthy, Marvin Minsky, Nathaniel Rochester und Claude Shannon Geld für ein Forschungstreffen am Dartmouth College. Im Antrag tauchte erstmals der Begriff <b>„Artificial Intelligence“</b> auf. Das Treffen im Sommer 1956 gilt als Geburtsstunde der KI-Forschung.</p>
-  <p>Die Antragsteller waren sehr zuversichtlich, in kurzer Zeit erhebliche Fortschritte zu erzielen, etwa dabei, Maschinen Sprache benutzen zu lassen.</p>`,
-  quiz:{typ:"Schätzfrage", frage:"Wie lange sollte die Dartmouth-Studie laut Antrag dauern?",
+  <p>Die Liste der Ziele war gewaltig: Maschinen sollten <b>Sprache benutzen</b>, Begriffe und Abstraktionen bilden, Probleme lösen, die bis dahin Menschen vorbehalten waren, und sich selbst verbessern. Die Forscher waren überzeugt, bei mindestens einem dieser Probleme einen großen Schritt voranzukommen, wenn eine ausgewählte Gruppe gemeinsam daran arbeitet.</p>`,
+  quiz:{typ:"Schätzfrage", frage:"Wie viel Zeit planten die Forscher ein, um bei Zielen wie „Maschinen benutzen Sprache“ einen großen Schritt voranzukommen?",
     optionen:["Zwei Monate","Zwei Jahre","Zehn Jahre"],
-    richtig:0, erklaerung:"Zwei Monate, mit zehn Personen. Bis Maschinen halbwegs flüssig mit uns sprechen, vergingen dann gut 65 Jahre."},
+    richtig:0, erklaerung:"Zwei Monate, mit zehn Personen, einen Sommer lang. Bis Maschinen tatsächlich halbwegs flüssig mit uns sprechen, vergingen dann gut 65 Jahre."},
   transfer:"Für eigene KI-Vorhaben heißt das: klein starten, konkret ausprobieren, Erwartungen offen besprechen.",
   zwinker:"Sehr ehrgeiziger Projektplan, sehr knappe Ressourcen. Wer das aus eigenen Projekten kennt, darf jetzt wissend nicken." },
 
@@ -393,7 +394,7 @@ const TUERCHEN = [
   zwinker:"Eine zweite Meinung holt man beim Arzt ein. Bei CASA kostet sie dich nur einen Klick." },
 
 { tag:10, art:"casa", min:3, titel:"Lange Texte? Lass CASA vorsortieren",
-  text:`<p>Ein 30-seitiges Papier, ein langer E-Mail-Verlauf, ein Protokoll mit sieben Tagesordnungspunkten: CASA hilft dir, schnell das Wesentliche zu finden. Füge den Text ein (sofern er laut internen Vorgaben in CASA darf) und sag dazu, <b>wofür</b> du die Zusammenfassung brauchst.</p>
+  text:`<p>Ein 30-seitiges Papier, ein langer E-Mail-Verlauf, ein Protokoll mit sieben Tagesordnungspunkten: CASA hilft dir, schnell das Wesentliche zu finden. Füge den Text ein und sag dazu, <b>wofür</b> du die Zusammenfassung brauchst.</p>
   <p>Eine Zusammenfassung für die Führungskraft sieht anders aus als eine für das Team oder für dich als Gedächtnisstütze.</p>`,
   prompt:{label:"Mini-Experiment in CASA", gut:"Fasse den folgenden Text in fünf Stichpunkten für meine Teamleitung zusammen. Danach: Welche drei Punkte erfordern eine Entscheidung oder Rückmeldung von uns? Nenne jeweils die Textstelle, auf die du dich beziehst."},
   transfer:"Die genannten Textstellen sind dein Sicherheitsgurt, aber kein Freifahrtschein: Auch angebliche Zitate können ungenau oder erfunden sein. Ein kurzer Blick ins Original lohnt sich immer.",
@@ -412,7 +413,7 @@ const TUERCHEN = [
   text:`<p>Eine der stärksten KI-Techniken braucht kein Spezialwissen: Lass die KI deinen Entwurf durch eine <b>andere Brille</b> anschauen. Etwa aus Sicht einer skeptischen Kundin, eines kritischen Prüfers oder einer neuen Kollegin, die das Thema noch nicht kennt.</p>
   <p>So findest du blinde Flecken, bevor andere sie finden.</p>`,
   prompt:{gut:"Lies meinen Entwurf aus drei Perspektiven: einer skeptischen Kundin, die zum ersten Mal von Bausparen hört, einem kritischen Prüfer und einer neuen Kollegin. Was versteht jede nicht, was stört sie, was würde sie als Erstes fragen?"},
-  challenge:"Nimm einen eigenen Textentwurf, der in CASA bearbeitet werden darf, und lass ihn aus drei Perspektiven beurteilen. Welche hat dir die überraschendste Erkenntnis geliefert? Teile sie im Wissensraum KI, vielleicht inspirierst du jemanden aus einem ganz anderen Bereich.",
+  challenge:"Nimm einen eigenen Textentwurf und lass ihn aus drei Perspektiven beurteilen. Welche hat dir die überraschendste Erkenntnis geliefert? Teile sie im Wissensraum KI, vielleicht inspirierst du jemanden aus einem ganz anderen Bereich.",
   zwinker:"Funktioniert auch mit „aus Sicht meines Vorstands“. Auf eigenes Risiko." },
 
 /* ---------- Woche 3: Neue Möglichkeiten entdecken ---------- */
@@ -670,7 +671,7 @@ function dialogZeigen(t){
   if (t.prompt){
     if (t.prompt.schlecht) html += `<div class="prompt schlecht"><span class="label">So eher nicht</span>${esc(t.prompt.schlecht)}</div>`;
     if (t.prompt.gut) html += promptBox(t.prompt.gut, t.prompt.label);
-    html += `<p class="klein">🔒 Beim Ausprobieren gelten unsere internen Vorgaben zur KI-Nutzung.${CASA_URL ? ` <a href="${CASA_URL}" target="_blank" rel="noopener">CASA öffnen →</a>` : ""}</p>`;
+    html += `<p class="klein">🔒 Arbeitsinhalte bitte nur in CASA oder im S-KIPilot.${CASA_URL ? ` <a href="${CASA_URL}" target="_blank" rel="noopener">CASA öffnen →</a>` : ""}</p>`;
   }
   if (t.transfer) html += `<div class="box transfer"><span class="label">Und für unseren Alltag?</span>${t.transfer}</div>`;
   if (t.challenge) html += `<div class="box challenge"><span class="label">🤝 Community-Challenge (freiwillig)</span>${t.challenge}${WISSENSRAUM_URL ? `<br><a href="${WISSENSRAUM_URL}" target="_blank" rel="noopener">Zum Wissensraum KI →</a>` : ""}</div>`;
@@ -730,7 +731,7 @@ document.getElementById("btn-sammlung").addEventListener("click",()=>{
   } else {
     el.innerHTML = `<p>${liste.length} Prompt${liste.length>1?"s":""} aus deinen geöffneten Türchen, zum Kopieren und Weiterverwenden:</p>` +
       liste.map(t=>`<div class="sammlung-eintrag"><h3>Türchen ${t.tag}: ${esc(t.titel)}</h3>${promptBox(t.prompt.gut)}</div>`).join("") +
-      `<p class="klein">🔒 Beim Ausprobieren gelten unsere internen Vorgaben zur KI-Nutzung.</p>`;
+      `<p class="klein">🔒 Arbeitsinhalte bitte nur in CASA oder im S-KIPilot.</p>`;
     kopierenAktivieren(el);
   }
   sammlung.showModal(); sammlung.scrollTop = 0;
